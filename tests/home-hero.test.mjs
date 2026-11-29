@@ -10,7 +10,8 @@ test("the homepage uses responsive Lemania artwork and the requested campaign co
   assert.match(html, /<img src="\/assets\/home-hero-lemania-desktop\.jpg"/);
   assert.match(html, /id="homeHeroTitle">Watches that tell a story<\/h1>/);
   assert.match(html, /class="home-hero__cta" href="\/buy\/">Shop now<\/a>/);
-  assert.match(html, /Lemania HS9 · Listing ID SW075/);
+  assert.match(html, /Lemania HS9 · c\. 1950s/);
+  assert.doesNotMatch(html, /Listing ID SW075/);
   assert.match(html, /document\.body\.classList\.toggle\('home-active', key === 'home'\)/);
 
   await Promise.all([
