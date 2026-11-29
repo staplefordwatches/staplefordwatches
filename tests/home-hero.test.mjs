@@ -22,5 +22,7 @@ test("the homepage uses responsive Lemania artwork and the requested campaign co
 test("the hero is isolated to the home route and keeps reduced-motion support", () => {
   assert.match(html, /#homeHero\{display:none\}/);
   assert.match(html, /body\.home-active #homeHero\{display:block\}/);
+  assert.match(html, /\.home-hero__media\{z-index:0\}/);
+  assert.doesNotMatch(html, /\.home-hero__media\{z-index:-1\}/);
   assert.match(html, /@media \(prefers-reduced-motion:reduce\)\{\.home-hero__cta\{transition:none\}\}/);
 });
