@@ -21,8 +21,8 @@ test("the catalogue opens with a responsive full-bleed image landing section", (
   assert.match(html, /src="\/assets\/lemania-hero-desktop\.jpg"/);
   assert.match(html, /class="landing-hero-browse" href="#gallery">Browse <svg/);
   assert.match(html, /\.landing-hero-browse svg\{[^}]*width:13px[^}]*stroke:currentColor/);
-  assert.match(html, /\.landing-hero-content\{[^}]*right:auto;bottom:18px;left:var\(--site-edge-rail\)/);
-  assert.match(html, /@media \(max-width:767px\)[\s\S]*?\.landing-hero-content\{bottom:16px\}/);
+  assert.match(html, /\.landing-hero-content\{[^}]*right:auto;bottom:32px;left:32px/);
+  assert.match(html, /@media \(max-width:767px\)[\s\S]*?\.landing-hero-content\{bottom:24px;left:24px\}/);
   assert.doesNotMatch(html, /\.landing-hero-browse,[^{]+\{[^}]*border:/);
   assert.doesNotMatch(html, /Curated time\.|landingLondonTime|Europe\/London/);
   assert.match(html, />\.site-header\{position:absolute!important;top:0;right:0;left:0;background:transparent!important\}/);
