@@ -19,9 +19,10 @@ test("the catalogue opens with a responsive full-bleed image landing section", (
   assert.match(html, /intro\.className = 'landing-hero'/);
   assert.match(html, /srcset="\/assets\/lemania-hero-mobile\.jpg"/);
   assert.match(html, /src="\/assets\/lemania-hero-desktop\.jpg"/);
-  assert.match(html, /class="landing-hero-browse" href="#gallery">Browse<\/a>/);
-  assert.match(html, /\.landing-hero-browse,[^{]+\{[^}]*border:1px solid #000[^}]*padding:13px 28px/);
-  assert.match(html, /\.landing-hero-content\{[^}]*bottom:clamp\(104px,14vh,160px\)/);
+  assert.match(html, /class="landing-hero-browse" href="#gallery">Browse <svg/);
+  assert.match(html, /\.landing-hero-browse svg\{[^}]*width:13px[^}]*stroke:currentColor/);
+  assert.match(html, /\.landing-hero-content\{[^}]*bottom:clamp\(26px,3\.5vw,50px\)/);
+  assert.doesNotMatch(html, /\.landing-hero-browse,[^{]+\{[^}]*border:/);
   assert.doesNotMatch(html, /Curated time\.|landingLondonTime|Europe\/London/);
   assert.match(html, />\.site-header\{position:absolute!important;top:0;right:0;left:0;background:transparent!important\}/);
   assert.match(html, /\.landing-hero\{[^}]*min-height:100svh/);

@@ -1643,16 +1643,17 @@ html body:not(.sell-active):not(.info-active):not(.journal-active):not(.product-
 .landing-hero-picture{position:absolute;inset:0;display:block;width:100%;height:100%}
 .landing-hero-image{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 56%;background:var(--curated-shell,#f2f2f0)}
 .landing-hero::after{content:"";position:absolute;right:0;bottom:0;left:0;z-index:1;height:clamp(84px,13vw,180px);pointer-events:none;background:linear-gradient(to bottom,rgba(242,242,240,0),var(--curated-shell,#f2f2f0))}
-.landing-hero-content{position:absolute;right:var(--site-edge-rail);bottom:clamp(104px,14vh,160px);left:var(--site-edge-rail);z-index:2;display:flex;justify-content:flex-start}
-.landing-hero-browse,.landing-hero-browse:link,.landing-hero-browse:visited{display:inline-flex;min-width:128px;align-items:center;justify-content:center;border:1px solid #000;padding:13px 28px;color:#000!important;background:transparent;font-family:var(--font-body)!important;font-size:11px!important;font-weight:500!important;line-height:1!important;letter-spacing:.07em!important;text-decoration:none!important;text-transform:uppercase!important;transition:background-color .2s ease,color .2s ease}
-.landing-hero-browse:hover,.landing-hero-browse:focus-visible{background:#000;color:#fff!important}
+.landing-hero-content{position:absolute;right:var(--site-edge-rail);bottom:clamp(26px,3.5vw,50px);left:var(--site-edge-rail);z-index:2;display:flex;justify-content:flex-start}
+.landing-hero-browse,.landing-hero-browse:link,.landing-hero-browse:visited{display:inline-flex;align-items:center;gap:7px;color:#000!important;font-family:var(--font-body)!important;font-size:11px!important;font-weight:500!important;line-height:1!important;letter-spacing:.07em!important;text-decoration:none!important;text-transform:uppercase!important;transition:opacity .2s ease}
+.landing-hero-browse:hover,.landing-hero-browse:focus-visible{opacity:.58}
+.landing-hero-browse svg{display:block;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 html body:not(.product-page-open) #gallery.grid{margin-top:0!important;background:var(--curated-shell,#f2f2f0)!important}
 @media (max-width:767px){
   .landing-hero{min-height:100svh}
   .landing-hero-image{object-position:center center}
   .landing-hero::after{height:clamp(72px,17vw,120px)}
-  .landing-hero-content{bottom:clamp(82px,12vh,112px)}
-  .landing-hero-browse{min-width:116px;padding:12px 24px;font-size:10px!important}
+  .landing-hero-content{bottom:22px}
+  .landing-hero-browse{font-size:10px!important}
 }
 
 /* Light footer and white navigation drawer. */
@@ -1898,7 +1899,7 @@ html body .site-footer{background:var(--curated-shell,#f2f2f0)!important;color:#
           '<img class="landing-hero-image" src="/assets/lemania-hero-desktop.jpg" alt="Vintage Lemania chronograph on a natural canvas strap" width="2048" height="1537" decoding="async" fetchpriority="high">',
         '</picture>',
         '<div class="landing-hero-content">',
-          '<a class="landing-hero-browse" href="#gallery">Browse</a>',
+          '<a class="landing-hero-browse" href="#gallery">Browse <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v11"></path><path d="m3.5 8.5 4.5 4.5 4.5-4.5"></path></svg></a>',
         '</div>'
       ].join('');
       buyPage.insertBefore(intro,buyPage.firstChild);
