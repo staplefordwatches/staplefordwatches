@@ -9,10 +9,18 @@ test("the initial document avoids embedded images and oversized fonts", () => {
   assert.doesNotMatch(html, /data:image\//);
   assert.match(html, /img\{color:transparent;font-size:0;line-height:0\}/);
   assert.match(html, /src="\/assets\/stapleford-watches-logo@2x\.png\?v=1"/);
-  assert.match(html, /\.site-header \.logo::before\{[^}]*background:var\(--sw-navy,#0a2342\)/);
+  assert.match(html, /\.site-header \.logo::before\{[^}]*background:var\(--sw-navy,#000\)/);
   assert.match(html, /\.site-header \.logo-mark\{[^}]*opacity:0/);
   assert.match(html, /href="\/fonts\/sweet-sans-pro-regular-v1\.otf"/);
   assert.ok(regularFont.byteLength < 75_000);
+});
+
+test("the catalogue opens with a responsive full-bleed image landing section", () => {
+  assert.match(html, /intro\.className = 'landing-hero'/);
+  assert.match(html, /srcset="\/assets\/lemania-hero-mobile\.jpg"/);
+  assert.match(html, /src="\/assets\/lemania-hero-desktop\.jpg"/);
+  assert.match(html, /--sw-navy:#000/);
+  assert.doesNotMatch(html, /Curator of modern and vintage timepieces/);
 });
 
 test("contact actions share the same bordered treatment", () => {
