@@ -25,6 +25,12 @@ test("the catalogue opens with a responsive full-bleed image landing section", (
   assert.doesNotMatch(html, /Curator of modern and vintage timepieces/);
 });
 
+test("the footer and menu use the light monochrome treatment", () => {
+  assert.match(html, /html body \.site-footer\{background:var\(--curated-shell,#f2f2f0\)!important;color:#000!important/);
+  assert.match(html, /\.site-menu-popover\{background:#fff!important/);
+  assert.match(html, /\.sw-menu-toggle\.is-open \.sw-menu-toggle-bar\{background:#000!important\}/);
+});
+
 test("contact actions share the same bordered treatment", () => {
   assert.match(html, /\.info-hero \.curated-hero-action\{border:1px solid var\(--curated-line\)!important;border-radius:999px!important\}/);
   assert.match(html, /actions:\[\{ label:'Email us'.*\{ label:'Chat to us'/);
