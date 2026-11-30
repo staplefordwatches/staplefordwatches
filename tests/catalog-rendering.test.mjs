@@ -19,6 +19,9 @@ test("the catalogue opens with a responsive full-bleed image landing section", (
   assert.match(html, /intro\.className = 'landing-hero'/);
   assert.match(html, /srcset="\/assets\/lemania-hero-mobile\.jpg"/);
   assert.match(html, /src="\/assets\/lemania-hero-desktop\.jpg"/);
+  assert.match(html, /class="landing-hero-title" id="catalogIntroTitle">Curated time\.<\/h1>/);
+  assert.match(html, /class="landing-hero-browse" href="#gallery">Browse/);
+  assert.match(html, /timeZone:'Europe\/London'/);
   assert.match(html, />\.site-header\{position:absolute!important;top:0;right:0;left:0;background:transparent!important\}/);
   assert.match(html, /\.landing-hero\{[^}]*min-height:100svh/);
   assert.match(html, /--sw-navy:#000/);

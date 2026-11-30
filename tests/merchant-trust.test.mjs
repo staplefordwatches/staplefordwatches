@@ -108,7 +108,7 @@ test("site typography prefers PP Neue Montreal with a Sweet Sans fallback, inclu
   assert.match(html, /font-family:"PP Neue Montreal","Sweet Sans Pro",Arial,sans-serif!important/);
   assert.match(html, /\.curated-hero-title\{[^}]*font-family:var\(--font-body\)/);
   assert.match(html, /\.curated-hero-copy\{[^}]*font-family:var\(--font-body\)/);
-  assert.match(html, /class="glass-sr-only" id="catalogIntroTitle">Stapleford Watches<\/h1>/);
+  assert.match(html, /class="landing-hero-title" id="catalogIntroTitle">Curated time\.<\/h1>/);
   assert.match(html, /class="landing-hero-image" src="\/assets\/lemania-hero-desktop\.jpg"/);
   assert.doesNotMatch(html, /Whether you’re an avid collector/);
   assert.doesNotMatch(html, /\.(?:curated|journal)-hero-title\{[^}]*font-style:italic/);
