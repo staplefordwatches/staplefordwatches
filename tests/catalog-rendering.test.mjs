@@ -21,12 +21,13 @@ test("the catalogue opens with a responsive full-bleed image landing section", (
   assert.match(html, /src="\/assets\/lemania-hero-desktop\.jpg"/);
   assert.match(html, /class="landing-hero-browse" href="#gallery">Browse <svg/);
   assert.match(html, /\.landing-hero-browse svg\{[^}]*width:13px[^}]*stroke:currentColor/);
-  assert.match(html, /\.landing-hero-content\{[^}]*right:auto;bottom:32px;left:32px/);
-  assert.match(html, /@media \(max-width:767px\)[\s\S]*?\.landing-hero-content\{bottom:24px;left:24px\}/);
+  assert.match(html, /\.landing-hero\{--hero-tail:clamp\(84px,10vh,120px\);[^}]*min-height:calc\(100svh \+ var\(--hero-tail\)\)/);
+  assert.match(html, /\.landing-hero-content\{[^}]*right:auto;bottom:calc\(var\(--hero-tail\) \+ 32px\);left:32px/);
+  assert.match(html, /@media \(max-width:767px\)[\s\S]*?\.landing-hero\{--hero-tail:72px\}[\s\S]*?\.landing-hero-content\{bottom:calc\(var\(--hero-tail\) \+ 24px\);left:24px\}/);
   assert.doesNotMatch(html, /\.landing-hero-browse,[^{]+\{[^}]*border:/);
   assert.doesNotMatch(html, /Curated time\.|landingLondonTime|Europe\/London/);
   assert.match(html, />\.site-header\{position:absolute!important;top:0;right:0;left:0;background:transparent!important\}/);
-  assert.match(html, /\.landing-hero\{[^}]*min-height:100svh/);
+  assert.match(html, /\.landing-hero\{[^}]*min-height:calc\(100svh \+ var\(--hero-tail\)\)/);
   assert.match(html, /--sw-navy:#000/);
   assert.doesNotMatch(html, /Curator of modern and vintage timepieces/);
 });
