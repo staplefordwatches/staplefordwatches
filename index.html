@@ -1638,13 +1638,14 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#000)!important}
 
 /* Full-bleed Lemania landing image and seamless catalogue shell. */
 html body:not(.product-page-open),html body:not(.product-page-open)>main.buy-page{background:var(--curated-shell,#f2f2f0)!important}
-.landing-hero{position:relative;isolation:isolate;width:100%;min-height:calc(100svh - 68px);overflow:hidden;background:var(--curated-shell,#f2f2f0)}
+html body:not(.sell-active):not(.info-active):not(.journal-active):not(.product-page-open)>.site-header{position:absolute!important;top:0;right:0;left:0;background:transparent!important}
+.landing-hero{position:relative;isolation:isolate;width:100%;min-height:100svh;overflow:hidden;background:var(--curated-shell,#f2f2f0)}
 .landing-hero-picture{position:absolute;inset:0;display:block;width:100%;height:100%}
 .landing-hero-image{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 56%;background:var(--curated-shell,#f2f2f0)}
 .landing-hero::after{content:"";position:absolute;right:0;bottom:0;left:0;z-index:1;height:clamp(84px,13vw,180px);pointer-events:none;background:linear-gradient(to bottom,rgba(242,242,240,0),var(--curated-shell,#f2f2f0))}
 html body:not(.product-page-open) #gallery.grid{margin-top:0!important;background:var(--curated-shell,#f2f2f0)!important}
 @media (max-width:767px){
-  .landing-hero{min-height:calc(100svh - 60px)}
+  .landing-hero{min-height:100svh}
   .landing-hero-image{object-position:center center}
   .landing-hero::after{height:clamp(72px,17vw,120px)}
 }

@@ -19,6 +19,8 @@ test("the catalogue opens with a responsive full-bleed image landing section", (
   assert.match(html, /intro\.className = 'landing-hero'/);
   assert.match(html, /srcset="\/assets\/lemania-hero-mobile\.jpg"/);
   assert.match(html, /src="\/assets\/lemania-hero-desktop\.jpg"/);
+  assert.match(html, />\.site-header\{position:absolute!important;top:0;right:0;left:0;background:transparent!important\}/);
+  assert.match(html, /\.landing-hero\{[^}]*min-height:100svh/);
   assert.match(html, /--sw-navy:#000/);
   assert.doesNotMatch(html, /Curator of modern and vintage timepieces/);
 });
