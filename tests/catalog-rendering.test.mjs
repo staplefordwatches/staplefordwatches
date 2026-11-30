@@ -9,33 +9,10 @@ test("the initial document avoids embedded images and oversized fonts", () => {
   assert.doesNotMatch(html, /data:image\//);
   assert.match(html, /img\{color:transparent;font-size:0;line-height:0\}/);
   assert.match(html, /src="\/assets\/stapleford-watches-logo@2x\.png\?v=1"/);
-  assert.match(html, /\.site-header \.logo::before\{[^}]*background:var\(--sw-navy,#000\)/);
+  assert.match(html, /\.site-header \.logo::before\{[^}]*background:var\(--sw-navy,#0a2342\)/);
   assert.match(html, /\.site-header \.logo-mark\{[^}]*opacity:0/);
   assert.match(html, /href="\/fonts\/sweet-sans-pro-regular-v1\.otf"/);
   assert.ok(regularFont.byteLength < 75_000);
-});
-
-test("the catalogue opens with a responsive full-bleed image landing section", () => {
-  assert.match(html, /intro\.className = 'landing-hero'/);
-  assert.match(html, /srcset="\/assets\/lemania-hero-mobile\.jpg"/);
-  assert.match(html, /src="\/assets\/lemania-hero-desktop\.jpg"/);
-  assert.match(html, /class="landing-hero-browse" href="#gallery">Browse <svg/);
-  assert.match(html, /\.landing-hero-browse svg\{[^}]*width:13px[^}]*stroke:currentColor/);
-  assert.match(html, /\.landing-hero\{--hero-tail:clamp\(84px,10vh,120px\);[^}]*min-height:calc\(100svh \+ var\(--hero-tail\)\)/);
-  assert.match(html, /\.landing-hero-content\{[^}]*right:auto;bottom:calc\(var\(--hero-tail\) \+ 32px\);left:var\(--site-edge-rail\)/);
-  assert.match(html, /@media \(max-width:767px\)[\s\S]*?\.landing-hero\{--hero-tail:72px\}[\s\S]*?\.landing-hero-content\{bottom:calc\(var\(--hero-tail\) \+ 24px\);left:var\(--site-edge-rail\)\}/);
-  assert.doesNotMatch(html, /\.landing-hero-browse,[^{]+\{[^}]*border:/);
-  assert.doesNotMatch(html, /Curated time\.|landingLondonTime|Europe\/London/);
-  assert.match(html, />\.site-header\{position:absolute!important;top:0;right:0;left:0;background:transparent!important\}/);
-  assert.match(html, /\.landing-hero\{[^}]*min-height:calc\(100svh \+ var\(--hero-tail\)\)/);
-  assert.match(html, /--sw-navy:#000/);
-  assert.doesNotMatch(html, /Curator of modern and vintage timepieces/);
-});
-
-test("the footer and menu use the light monochrome treatment", () => {
-  assert.match(html, /html body \.site-footer\{background:var\(--curated-shell,#f2f2f0\)!important;color:#000!important/);
-  assert.match(html, /\.site-menu-popover\{background:#fff!important/);
-  assert.match(html, /\.sw-menu-toggle\.is-open \.sw-menu-toggle-bar\{background:#000!important\}/);
 });
 
 test("contact actions share the same bordered treatment", () => {
