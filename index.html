@@ -1643,26 +1643,16 @@ html body:not(.sell-active):not(.info-active):not(.journal-active):not(.product-
 .landing-hero-picture{position:absolute;inset:0;display:block;width:100%;height:100%}
 .landing-hero-image{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 56%;background:var(--curated-shell,#f2f2f0)}
 .landing-hero::after{content:"";position:absolute;right:0;bottom:0;left:0;z-index:1;height:clamp(84px,13vw,180px);pointer-events:none;background:linear-gradient(to bottom,rgba(242,242,240,0),var(--curated-shell,#f2f2f0))}
-.landing-hero-content{position:absolute;right:var(--site-edge-rail);bottom:clamp(26px,3.5vw,50px);left:var(--site-edge-rail);z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;color:#000}
-.landing-hero-copy-block{display:flex;min-width:0;flex-direction:column;align-items:flex-start}
-.landing-hero-title{margin:0;font-family:var(--font-body);font-size:clamp(32px,4.4vw,62px);font-weight:400;line-height:.98;letter-spacing:-.035em;text-wrap:balance}
-.landing-hero-browse,.landing-hero-browse:link,.landing-hero-browse:visited{display:inline-flex;align-items:center;gap:7px;margin-top:16px;color:#000!important;font-family:var(--font-body)!important;font-size:11px!important;font-weight:500!important;line-height:1!important;letter-spacing:.07em!important;text-decoration:none!important;text-transform:uppercase!important}
-.landing-hero-browse:hover,.landing-hero-browse:focus-visible{opacity:.58!important}
-.landing-hero-browse svg{display:block;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.landing-hero-time{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;color:#000;font-family:var(--font-body);text-transform:uppercase}
-.landing-hero-time-label{font-size:9px;font-weight:500;line-height:1;letter-spacing:.1em;opacity:.58}
-.landing-hero-time-value{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;font-size:11px;font-weight:500;line-height:1;letter-spacing:.06em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1;white-space:nowrap}
-.landing-hero-time-zone{font-size:9px;opacity:.58}
+.landing-hero-content{position:absolute;right:var(--site-edge-rail);bottom:clamp(104px,14vh,160px);left:var(--site-edge-rail);z-index:2;display:flex;justify-content:flex-start}
+.landing-hero-browse,.landing-hero-browse:link,.landing-hero-browse:visited{display:inline-flex;min-width:128px;align-items:center;justify-content:center;border:1px solid #000;padding:13px 28px;color:#000!important;background:transparent;font-family:var(--font-body)!important;font-size:11px!important;font-weight:500!important;line-height:1!important;letter-spacing:.07em!important;text-decoration:none!important;text-transform:uppercase!important;transition:background-color .2s ease,color .2s ease}
+.landing-hero-browse:hover,.landing-hero-browse:focus-visible{background:#000;color:#fff!important}
 html body:not(.product-page-open) #gallery.grid{margin-top:0!important;background:var(--curated-shell,#f2f2f0)!important}
 @media (max-width:767px){
   .landing-hero{min-height:100svh}
   .landing-hero-image{object-position:center center}
   .landing-hero::after{height:clamp(72px,17vw,120px)}
-  .landing-hero-content{bottom:22px;gap:14px}
-  .landing-hero-title{font-size:clamp(29px,9vw,38px)}
-  .landing-hero-browse{margin-top:13px!important;font-size:10px!important}
-  .landing-hero-time{gap:5px}
-  .landing-hero-time-value{font-size:10px}
+  .landing-hero-content{bottom:clamp(82px,12vh,112px)}
+  .landing-hero-browse{min-width:116px;padding:12px 24px;font-size:10px!important}
 }
 
 /* Light footer and white navigation drawer. */
@@ -1901,21 +1891,14 @@ html body .site-footer{background:var(--curated-shell,#f2f2f0)!important;color:#
       const intro = document.createElement('section');
       intro.className = 'landing-hero';
       intro.id = 'catalogIntro';
-      intro.setAttribute('aria-labelledby','catalogIntroTitle');
+      intro.setAttribute('aria-label','Featured watch');
       intro.innerHTML = [
         '<picture class="landing-hero-picture">',
           '<source media="(max-width: 767px)" srcset="/assets/lemania-hero-mobile.jpg">',
           '<img class="landing-hero-image" src="/assets/lemania-hero-desktop.jpg" alt="Vintage Lemania chronograph on a natural canvas strap" width="2048" height="1537" decoding="async" fetchpriority="high">',
         '</picture>',
         '<div class="landing-hero-content">',
-          '<div class="landing-hero-copy-block">',
-            '<h1 class="landing-hero-title" id="catalogIntroTitle">Curated time.</h1>',
-            '<a class="landing-hero-browse" href="#gallery">Browse <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v11"></path><path d="m3.5 8.5 4.5 4.5 4.5-4.5"></path></svg></a>',
-          '</div>',
-          '<div class="landing-hero-time" aria-label="Current time in London">',
-            '<span class="landing-hero-time-label">London</span>',
-            '<span class="landing-hero-time-value"><time id="landingLondonTime" datetime="">--:--:--</time><span class="landing-hero-time-zone" id="landingLondonZone"></span></span>',
-          '</div>',
+          '<a class="landing-hero-browse" href="#gallery">Browse</a>',
         '</div>'
       ].join('');
       buyPage.insertBefore(intro,buyPage.firstChild);
@@ -1930,28 +1913,6 @@ html body .site-footer{background:var(--curated-shell,#f2f2f0)!important;color:#
         if(window.history?.replaceState) window.history.replaceState(null,'','#gallery');
       });
 
-      const londonTime = $('landingLondonTime');
-      const londonZone = $('landingLondonZone');
-      const londonFormatter = new Intl.DateTimeFormat('en-GB', {
-        timeZone:'Europe/London',
-        hour:'2-digit',
-        minute:'2-digit',
-        second:'2-digit',
-        hour12:false,
-        timeZoneName:'short'
-      });
-      const updateLondonTime = () => {
-        const now = new Date();
-        const parts = londonFormatter.formatToParts(now);
-        const part = (type) => parts.find(item => item.type === type)?.value || '';
-        if(londonTime){
-          londonTime.textContent = [part('hour'),part('minute'),part('second')].join(':');
-          londonTime.dateTime = now.toISOString();
-        }
-        if(londonZone) londonZone.textContent = part('timeZoneName');
-      };
-      updateLondonTime();
-      window.setInterval(updateLondonTime,1000);
     }
   }
 
