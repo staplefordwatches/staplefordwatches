@@ -325,7 +325,7 @@ export async function loadWatches(context) {
 export async function onRequest(context) {
   const response = await withDataCache(context, {
     key: "watches",
-    freshSeconds: 60 * 5,
+    freshSeconds: 60 * 60 * 6,
     browserSeconds: 0,
     maxEdgeSeconds: 0,
     blockingRefreshWhenStale: false,
