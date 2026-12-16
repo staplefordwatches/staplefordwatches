@@ -1354,26 +1354,26 @@ html body #lightbox #lightboxDetailSpecs dt,
 html body #lightbox #lightboxDetailSpecs dt *{color:var(--sw-text-muted)!important;opacity:1!important}
 
 /* Shared site footer */
-html body .site-footer{display:block!important;position:static!important;inset:auto!important;flex:0 0 auto!important;width:100%!important;max-width:none!important;margin:36px 0 0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;background:var(--sw-navy)!important;color:#fff!important}
-.sw-footer-inner{position:relative;width:100%;margin:0;padding:36px var(--listing-copy-rail) calc(28px + env(safe-area-inset-bottom,0px));color:#fff;box-sizing:border-box}
-.sw-footer-tag{margin:0 0 22px;font-family:var(--font-body);font-size:clamp(13px,1.4vw,16px);font-weight:400;letter-spacing:.01em;text-transform:none;color:#fff}
+html body .site-footer{display:block!important;position:static!important;inset:auto!important;flex:0 0 auto!important;width:100%!important;max-width:none!important;margin:36px 0 0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;background:#fff!important;color:#111!important}
+.sw-footer-inner{position:relative;width:100%;margin:0;padding:36px var(--listing-copy-rail) calc(28px + env(safe-area-inset-bottom,0px));color:#111;box-sizing:border-box}
+.sw-footer-tag{margin:0 0 22px;font-family:var(--font-body);font-size:clamp(13px,1.4vw,16px);font-weight:400;letter-spacing:.01em;text-transform:none;color:#111}
 .sw-footer-row{display:flex;flex-direction:column;gap:20px}
 .sw-footer-nav-block{display:flex;flex-direction:column;gap:10px}
-.sw-footer-nav-label{margin:0;font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.sw-footer-nav-label{margin:0;font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#666}
 .sw-footer-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
-.sw-footer-nav a{color:#fff;text-decoration:none;font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.sw-footer-nav a{color:#111;text-decoration:none;font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .sw-footer-nav a:hover{opacity:.6}
 .sw-footer-connect{display:flex;flex-direction:column;gap:10px}
-.sw-footer-connect-label{margin:0;font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.sw-footer-connect-label{margin:0;font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#666}
 .sw-footer-connect-links{display:flex;flex-wrap:wrap;gap:4px 14px}
-.sw-footer-connect-links a{color:#fff;text-decoration:none;font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.sw-footer-connect-links a{color:#111;text-decoration:none;font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .sw-footer-connect-links a:hover{opacity:.6}
 .sw-footer-legal{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
-.sw-footer-legal a{color:rgba(255,255,255,.62);text-decoration:none;font-family:var(--font-body);font-size:9px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.sw-footer-legal a{color:#666;text-decoration:none;font-family:var(--font-body);font-size:9px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .sw-footer-legal a:hover{opacity:.6}
-.sw-footer-copyright{margin:8px 0 0;color:rgba(255,255,255,.62);font-family:var(--font-body);font-size:9px;font-weight:400;line-height:1.35;letter-spacing:.04em}
+.sw-footer-copyright{margin:8px 0 0;color:#666;font-family:var(--font-body);font-size:9px;font-weight:400;line-height:1.35;letter-spacing:.04em}
 .sw-footer-payments{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:2px 0 0;padding:0}
-.sw-footer-payments-label{margin:0;color:rgba(255,255,255,.62);font-family:var(--font-body);font-size:9px;font-weight:500;line-height:1.2;letter-spacing:.055em;text-transform:uppercase}
+.sw-footer-payments-label{margin:0;color:#666;font-family:var(--font-body);font-size:9px;font-weight:500;line-height:1.2;letter-spacing:.055em;text-transform:uppercase}
 .sw-payment-marks{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .sw-payment-mark{display:flex;align-items:center;justify-content:center;width:48px;height:30px;margin:0;padding:2px 3px;border:1px solid #d9dde3;border-radius:3px;background:#fff;color:var(--sw-navy,#000);box-shadow:0 1px 2px rgba(0,0,0,.08);box-sizing:border-box;overflow:hidden}
 .sw-payment-mark--wide{width:64px}
@@ -1412,6 +1412,13 @@ html body .site-footer{display:block!important;position:static!important;inset:a
 .sw-footer-newsletter-note a{color:inherit;text-underline-offset:2px}
 .sw-footer-newsletter-status{color:#fff}
 .sw-footer-newsletter-status:empty{display:none}
+/* The mobile menu shares these form classes; only the site footer uses the light palette. */
+.site-footer .sw-footer-newsletter-title,.site-footer .sw-footer-newsletter-status{color:#111}
+.site-footer .sw-footer-newsletter-input{border-color:#aaa;color:#111}
+.site-footer .sw-footer-newsletter-input::placeholder,.site-footer .sw-footer-newsletter-note{color:#666}
+.site-footer .sw-footer-newsletter-input:focus{border-color:#111}
+.site-footer .sw-footer-newsletter-submit{border-color:#111;background:#111;color:#fff}
+.site-footer .sw-footer-newsletter-submit:focus-visible{outline:2px solid #111;outline-offset:2px}
 .sw-footer-newsletter-honeypot{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 @media (min-width:768px){
 .sw-footer-inner{min-height:225px}
@@ -1611,8 +1618,8 @@ html body .info-policy p{font-size:var(--type-body)!important;line-height:1.6!im
 /* Legal page titles use the same typography as the Sell Your Watch title. */
 html body.legal-info-active #infoTitle{color:var(--sw-navy,#000)!important;font-family:"PP Neue Montreal","Sweet Sans Pro",Arial,sans-serif!important;font-size:clamp(24px,3.4vw,34px)!important;font-weight:400!important;line-height:1.2!important;letter-spacing:.02em!important;text-transform:none!important}
 
-/* Paint a navy bleed beyond the document edge so mobile Safari cannot reveal a white hairline. */
-html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#000)!important}
+/* Match the footer edge bleed to its white background on mobile Safari. */
+html body .site-footer{box-shadow:0 5px 0 5px #fff!important}
 
 @media (max-width:767px){
   .site-menu-popover{width:100vw;padding:calc(var(--site-control-top) + var(--site-control-size) + 34px) 22px 24px}
