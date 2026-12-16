@@ -1400,7 +1400,7 @@ html body .site-footer{display:block!important;position:static!important;inset:a
 .sw-payment-mark--apple{width:46px;height:29px}
 }
 .sw-footer-newsletter{display:flex;flex-direction:column;gap:0;width:100%;max-width:420px}
-.sw-footer-newsletter-title{margin:0 0 10px;color:#fff;font-family:var(--font-body);font-size:14px;font-weight:400;line-height:1.25;letter-spacing:.01em;text-transform:none}
+.sw-footer-newsletter-title{margin:0 0 10px;color:rgba(255,255,255,.62);font-family:var(--font-body);font-size:11px;font-weight:500;line-height:1;letter-spacing:.04em;text-transform:uppercase}
 .sw-footer-newsletter-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%}
 .sw-footer-newsletter-input{min-width:0;height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.42);border-radius:0;outline:0;background:transparent;color:#fff;font-family:var(--font-body);font-size:12px;font-weight:400;line-height:1}
 .sw-footer-newsletter-input::placeholder{color:rgba(255,255,255,.62);opacity:1}
@@ -1412,7 +1412,8 @@ html body .site-footer{display:block!important;position:static!important;inset:a
 .sw-footer-newsletter-status{color:#fff}
 .sw-footer-newsletter-status:empty{display:none}
 /* The mobile menu shares these form classes; only the site footer uses the light palette. */
-.site-footer .sw-footer-newsletter-title,.site-footer .sw-footer-newsletter-status{color:#111}
+.site-footer .sw-footer-newsletter-title{color:#666;line-height:normal}
+.site-footer .sw-footer-newsletter-status{color:#111}
 .site-footer .sw-footer-newsletter-input{border-color:#aaa;color:#111}
 .site-footer .sw-footer-newsletter-input::placeholder,.site-footer .sw-footer-newsletter-note{color:#666}
 .site-footer .sw-footer-newsletter-input:focus{border-color:#111}
@@ -1765,7 +1766,7 @@ html body .site-footer{box-shadow:0 5px 0 5px #fff!important}
       const newsletter = document.createElement('div');
       newsletter.className = 'sw-footer-newsletter';
       newsletter.innerHTML = [
-        '<p class="sw-footer-newsletter-title">Stay in the loupe</p>',
+        '<p class="sw-footer-newsletter-title">UPDATES</p>',
         '<form class="sw-footer-newsletter-form" id="newsletterForm" data-newsletter-form data-newsletter-source="website-footer" novalidate>',
           '<label class="glass-sr-only" for="newsletterEmail">Email address</label>',
           '<input class="sw-footer-newsletter-input" id="newsletterEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Email address" required>',
@@ -1793,7 +1794,7 @@ html body .site-footer{box-shadow:0 5px 0 5px #fff!important}
     ].join('');
     const menuNewsletterMarkup = [
       '<div class="site-menu-newsletter">',
-        '<p class="sw-footer-newsletter-title">Stay in the loupe</p>',
+        '<p class="sw-footer-newsletter-title">UPDATES</p>',
         '<form class="sw-footer-newsletter-form" data-newsletter-form data-newsletter-source="mobile-menu" novalidate>',
           '<input class="sw-footer-newsletter-input" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Email address" aria-label="Email address" required>',
           '<input class="sw-footer-newsletter-honeypot" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">',
