@@ -13,13 +13,17 @@ test("the home route uses dedicated desktop and mobile hero compositions", () =>
   assert.match(html, /class="landing-image"[^>]*fetchpriority="high"[^>]*loading="eager"/);
   assert.match(html, /\.landing-page\{[^}]*height:100svh[^}]*min-height:100svh/);
   assert.match(html, /body\.home-active \.site-header\{[^}]*position:absolute[^}]*background:transparent/);
+  assert.match(html, /\.landing-shop\{[^}]*background:rgba\(0,0,0,\.68\)/);
+  assert.match(html, /button\.textContent = 'SHOP'/);
+  assert.match(html, /gallery\.scrollIntoView\(\{ behavior:reduceMotion \? 'auto' : 'smooth', block:'start' \}\)/);
 });
 
-test("the landing page does not fetch catalogue data or Cloudinary connections", () => {
-  assert.ok(html.includes("const href=/^\\/(?:buy\\/?$|search\\/?$|watches\\/)/i.test(p)?'/api/watches?schema=5'"));
-  assert.ok(!html.includes("const href=/^\\/(?:$|buy"));
-  assert.match(html, /const catalogueRoute = \['buy','search'\]\.includes\(key\)/);
-  assert.match(html, /else\{for\(const rel of \['preconnect','dns-prefetch'\]\)/);
+test("the homepage preloads and displays the product catalogue beneath the hero", () => {
+  assert.ok(html.includes("const href=/^\\/(?:$|buy\\/?$|search\\/?$|watches\\/)/i.test(p)?'/api/watches?schema=5'"));
+  assert.match(html, /const showsCatalogue = isHome \|\| isBuy;/);
+  assert.match(html, /const catalogueRoute = \['home','buy','search'\]\.includes\(key\)/);
+  assert.match(html, /body\.home-active #buyPage\{display:block!important;order:2/);
+  assert.match(html, /href="https:\/\/res\.cloudinary\.com" rel="preconnect"/);
 });
 
 test("home and catalogue remain distinct routes", () => {
