@@ -1181,16 +1181,16 @@ html.sw-home-route body,body.home-active{display:flex;min-height:100svh;flex-dir
 .curated-hero-action:hover{opacity:.7}
 
 html body .catalog-controls{position:relative!important;top:auto!important;z-index:120!important;width:min(calc(100% - 32px),var(--max-width))!important;margin:0 auto!important;padding:0 0 clamp(28px,3vw,40px)!important}
-html body .catalog-controls::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw) 0;background:var(--curated-shell);pointer-events:none}
+html body .catalog-controls::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw) 0;background:#fff;pointer-events:none}
 html body .glass-toolbar{display:grid!important;grid-template-columns:minmax(0,290px) auto;align-items:center!important;justify-content:space-between!important;gap:8px;min-height:40px!important;padding:0!important}
 html body .glass-search{align-self:center!important;width:100%;height:40px!important;padding:0 14px;border:1px solid var(--curated-line);border-radius:0;background:#fff}
 html body #catalogControls .glass-search>.glass-icon,
 html body #catalogControls .glass-search>.glass-icon *{color:#000!important;stroke:#000!important}
-html body .glass-search-input{font-size:11px!important;font-weight:400!important;letter-spacing:.01em!important;text-transform:none!important}
-html body .glass-search-input::placeholder{color:var(--curated-muted);letter-spacing:.01em!important;text-transform:none!important}
+html body .glass-search-input{font-size:11px!important;font-weight:500!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:#111!important}
+html body .glass-search-input::placeholder{color:#666;letter-spacing:.04em!important;text-transform:uppercase!important}
 html body .glass-actions{align-self:center!important;align-items:center!important;gap:8px;height:40px!important;margin:0!important}
 html body .glass-divider{display:none!important}
-html body .glass-action{align-self:center!important;height:40px!important;margin:0!important;padding:0 14px!important;border:1px solid var(--curated-line)!important;border-radius:0!important;background:#fff!important;font-size:11px!important;font-weight:400!important;line-height:1!important;letter-spacing:.01em!important;text-transform:none!important}
+html body .glass-action{align-self:center!important;height:40px!important;margin:0!important;padding:0 14px!important;border:1px solid var(--curated-line)!important;border-radius:0!important;background:#fff!important;font-size:11px!important;font-weight:500!important;line-height:1!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:#111!important}
 html body .glass-action .glass-icon{display:block!important;margin:0!important;transform:none!important}
 html body .glass-action:hover,html body .glass-action[aria-expanded="true"]{background:#fff!important;opacity:.68}
 html body .glass-control-panel{top:calc(100% - 4px)!important;border-radius:14px!important}
@@ -1216,7 +1216,7 @@ html body .glass-control-panel{top:calc(100% - 4px)!important;border-radius:14px
 
 /* Keep the legacy floating chat prompt out of the catalogue. */
 html body .stapleford-chat-pop{display:none!important;visibility:hidden!important;pointer-events:none!important}
-/* The controls live inside the grey masthead; the product grid starts flush at its edge. */
+/* The controls sit on a white strip; the product grid starts flush at its edge. */
 html body:not(.product-page-open) #gallery.grid{margin-top:0!important}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -1588,10 +1588,10 @@ html body #lightbox #productDesktopNav .desktop-site-nav-link{color:var(--sw-nav
 
 /* Filter and sort panels: solid, square-edged and anchored to their own controls. */
 html body #catalogControls .glass-action[aria-expanded="true"]{color:var(--sw-navy,#000)!important;opacity:1!important}
-html body #catalogControls .glass-control-panel{top:50px!important;right:var(--catalog-panel-right,0px)!important;z-index:250!important;width:min(300px,calc(100vw - 24px))!important;max-height:min(70vh,540px)!important;overflow-x:hidden!important;overflow-y:auto!important;padding:18px 18px 16px!important;border:1px solid rgba(0,0,0,.18)!important;border-radius:0!important;background:var(--curated-shell,#f2f2f0)!important;color:var(--sw-navy,#000)!important;box-shadow:0 18px 42px rgba(0,0,0,.12)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #catalogControls .glass-control-panel{top:50px!important;right:var(--catalog-panel-right,0px)!important;z-index:250!important;width:min(300px,calc(100vw - 24px))!important;max-height:min(70vh,540px)!important;overflow-x:hidden!important;overflow-y:auto!important;padding:18px 18px 16px!important;border:1px solid rgba(0,0,0,.18)!important;border-radius:0!important;background:#fff!important;color:var(--sw-navy,#000)!important;box-shadow:0 18px 42px rgba(0,0,0,.12)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body #catalogControls .glass-control-panel--sort{padding-bottom:4px!important}
-html body #catalogControls .glass-control-panel legend{margin:0!important;padding:0 0 13px!important;color:rgba(0,0,0,.58)!important;font-family:var(--font-body,"PP Neue Montreal","Sweet Sans Pro",Arial,sans-serif)!important;font-size:10px!important;font-weight:400!important;line-height:1!important;letter-spacing:.08em!important;text-transform:uppercase!important;opacity:1!important}
-html body #catalogControls .glass-option{min-height:44px!important;margin:0 -8px!important;padding:0 8px!important;border-top:1px solid rgba(0,0,0,.13)!important;color:var(--sw-navy,#000)!important;font-family:var(--font-body,"PP Neue Montreal","Sweet Sans Pro",Arial,sans-serif)!important;font-size:11px!important;font-weight:400!important;line-height:1.25!important;letter-spacing:.015em!important;text-transform:none!important;transition:background-color .14s ease!important}
+html body #catalogControls .glass-control-panel legend{margin:0!important;padding:0 0 13px!important;color:#666!important;font-family:var(--font-body,"PP Neue Montreal","Sweet Sans Pro",Arial,sans-serif)!important;font-size:11px!important;font-weight:500!important;line-height:1!important;letter-spacing:.04em!important;text-transform:uppercase!important;opacity:1!important}
+html body #catalogControls .glass-option{min-height:44px!important;margin:0 -8px!important;padding:0 8px!important;border-top:1px solid rgba(0,0,0,.13)!important;color:var(--sw-navy,#000)!important;font-family:var(--font-body,"PP Neue Montreal","Sweet Sans Pro",Arial,sans-serif)!important;font-size:11px!important;font-weight:500!important;line-height:1.25!important;letter-spacing:.04em!important;text-transform:uppercase!important;transition:background-color .14s ease!important}
 html body #catalogControls .glass-option:hover,html body #catalogControls .glass-option:focus-within{background:rgba(0,0,0,.045)!important}
 html body #catalogControls .glass-option input{width:15px!important;height:15px!important;border:1px solid rgba(0,0,0,.62)!important;border-radius:50%!important;background:transparent!important}
 html body #catalogControls .glass-option input[type="radio"]{border-radius:50%!important}
@@ -1625,11 +1625,11 @@ html body .site-footer{box-shadow:0 5px 0 5px #fff!important}
   .site-menu-popover-link,.site-menu-popover-link:link,.site-menu-popover-link:visited{min-height:58px;font-size:13px!important}
   .site-menu-connect{padding-top:24px}
   .site-menu-newsletter{margin-top:22px}
-  html body #catalogControls .glass-search-input{font-size:var(--type-body)!important}
+  html body #catalogControls .glass-search-input{font-size:11px!important}
   html body #catalogControls .glass-control-panel{top:45px!important;width:min(264px,calc(100vw - 20px))!important;max-height:min(72vh,500px)!important;padding:13px 14px 11px!important}
   html body #catalogControls .glass-control-panel--sort{padding-bottom:7px!important}
   html body #catalogControls .glass-control-panel legend{padding-bottom:9px!important}
-  html body #catalogControls .glass-option{min-height:40px!important;margin:0 -5px!important;padding:0 5px!important;font-size:12px!important}
+  html body #catalogControls .glass-option{min-height:40px!important;margin:0 -5px!important;padding:0 5px!important;font-size:11px!important}
   html body #catalogControls .glass-panel-reset{margin-top:10px!important}
   html body #lightbox.open .lightbox-detail-specs,html body #lightbox.open .lightbox-detail-specs dd,html body #lightbox.open .lightbox-detail-specs dt,html body.product-page-open #lightbox.open .lightbox-detail-specs,html body.product-page-open #lightbox.open .lightbox-detail-specs dd,html body.product-page-open #lightbox.open .lightbox-detail-specs dt{font-size:var(--type-control)!important;line-height:1.55!important;letter-spacing:.018em!important}
 }
@@ -1637,7 +1637,7 @@ html body .site-footer{box-shadow:0 5px 0 5px #fff!important}
 @media (min-width:768px){
   #swMenuToggle,#lightboxMenuToggle,.site-menu-popover{display:none!important}
   .desktop-site-nav{position:absolute;left:50%;top:50%;z-index:22;display:flex;align-items:center;justify-content:center;gap:22px;transform:translate(-50%,-50%)}
-  html body #catalogControls .glass-search-input,html body #catalogControls .glass-action{font-size:var(--type-body)!important}
+  html body #catalogControls .glass-search-input,html body #catalogControls .glass-action{font-size:11px!important}
   .desktop-site-nav--product{position:absolute;top:calc(var(--site-control-top) + (var(--site-control-size) / 2));z-index:2147483647}
 }
 </style>
@@ -1883,12 +1883,12 @@ html body .site-footer{box-shadow:0 5px 0 5px #fff!important}
         '</div>',
         '<div class="glass-actions">',
           '<span class="glass-divider" aria-hidden="true"></span>',
-          '<button class="glass-action" id="catalogFilterButton" type="button" aria-expanded="false" aria-controls="catalogFilterPanel">',
+          '<button class="glass-action" id="catalogFilterButton" type="button" aria-label="Filter watches" aria-expanded="false" aria-controls="catalogFilterPanel">',
             '<svg class="glass-icon glass-filter-icon" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><path d="M41.8,8H21.7A6.2,6.2,0,0,0,16,4a6,6,0,0,0-5.6,4H6.2A2.1,2.1,0,0,0,4,10a2.1,2.1,0,0,0,2.2,2h4.2A6,6,0,0,0,16,16a6.2,6.2,0,0,0,5.7-4H41.8A2.1,2.1,0,0,0,44,10,2.1,2.1,0,0,0,41.8,8Z"></path><path d="M41.8,22H37.7A6.2,6.2,0,0,0,32,18a6,6,0,0,0-5.6,4H6.2a2,2,0,1,0,0,4H26.4A6,6,0,0,0,32,30a6.2,6.2,0,0,0,5.7-4h4.1a2,2,0,1,0,0-4Z"></path><path d="M41.8,36H24.7A6.2,6.2,0,0,0,19,32a6,6,0,0,0-5.6,4H6.2a2,2,0,1,0,0,4h7.2A6,6,0,0,0,19,44a6.2,6.2,0,0,0,5.7-4H41.8a2,2,0,1,0,0-4Z"></path></svg>',
             '<span class="glass-action-label">Filter</span>',
           '</button>',
           '<span class="glass-divider" aria-hidden="true"></span>',
-          '<button class="glass-action" id="catalogSortButton" type="button" aria-expanded="false" aria-controls="catalogSortPanel">',
+          '<button class="glass-action" id="catalogSortButton" type="button" aria-label="Sort watches" aria-expanded="false" aria-controls="catalogSortPanel">',
             '<svg class="glass-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 5v14m0 0-3-3m3 3 3-3M16 19V5m0 0-3 3m3-3 3 3"></path></svg>',
             '<span class="glass-action-label">Sort</span>',
           '</button>',
