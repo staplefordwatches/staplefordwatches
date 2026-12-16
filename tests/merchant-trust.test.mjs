@@ -81,7 +81,7 @@ test("payment marks use the supplied production artwork", () => {
   assert.match(applePayLogo, /id="Artwork"/);
 });
 
-test("site typography prefers PP Neue Montreal with a Sweet Sans fallback, including the catalogue introduction", () => {
+test("site typography prefers PP Neue Montreal with a Sweet Sans fallback", () => {
   assert.match(html, /href="\/fonts\/sweet-sans-pro-regular-v1\.otf" rel="preload" type="font\/otf"/);
   for (const [weight, file] of [
     ["300", "light"],
@@ -108,8 +108,10 @@ test("site typography prefers PP Neue Montreal with a Sweet Sans fallback, inclu
   assert.match(html, /font-family:"PP Neue Montreal","Sweet Sans Pro",Arial,sans-serif!important/);
   assert.match(html, /\.curated-hero-title\{[^}]*font-family:var\(--font-body\)/);
   assert.match(html, /\.curated-hero-copy\{[^}]*font-family:var\(--font-body\)/);
-  assert.match(html, /class="curated-hero-title" id="catalogIntroTitle">Curator of modern and vintage timepieces\.<\/h1>/);
-  assert.match(html, /class="curated-hero-copy">Whether you’re an avid collector/);
+  assert.doesNotMatch(html, /Curator of modern and vintage timepieces/);
+  assert.doesNotMatch(html, /Whether you’re an avid collector/);
+  assert.doesNotMatch(html, /catalogIntro|curated-hero-action--(?:browse|sell)/);
+  assert.doesNotMatch(html, /catalogSearchSuggestions|catalog-search-pill|SUGGESTION_KEYWORDS|POPULAR_BRANDS/);
   assert.doesNotMatch(html, /\.(?:curated|journal)-hero-title\{[^}]*font-style:italic/);
   for (const sweetSansFont of [sweetSansLight, sweetSansRegular, sweetSansBold]) {
     assert.equal(sweetSansFont.subarray(0, 4).toString("ascii"), "OTTO");

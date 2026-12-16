@@ -1056,7 +1056,7 @@ html body #noResults{display:none!important;min-height:0!important;padding:0!imp
 
 .catalog-controls{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:120;width:min(calc(100% - (var(--listing-copy-rail) * 2)),calc(var(--max-width) - (var(--listing-copy-rail) * 2)));margin:10px auto 14px;pointer-events:none}
 
-.glass-toolbar,.glass-control-panel,.catalog-search-suggestions{pointer-events:auto}
+.glass-toolbar,.glass-control-panel{pointer-events:auto}
 
 .glass-toolbar{position:relative;display:flex;align-items:center;width:100%;min-height:54px;padding:6px 0;color:#0b0b0b;border:0;background:transparent}
 
@@ -1205,13 +1205,8 @@ html body:not(.product-page-open) #gallery.grid{margin-top:0!important}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-html body .curated-hero-action,html body .curated-hero-action:link,html body .curated-hero-action:visited,html body .curated-hero-action:first-child,html body .curated-hero-action:hover,html body .curated-hero-action:focus-visible{background:transparent!important;color:var(--curated-muted)!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important}html body .glass-search,html body .glass-search:hover,html body .glass-search:focus-within{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}html body .glass-action,html body .glass-action:link,html body .glass-action:hover,html body .glass-action:focus-visible,html body .glass-action[aria-expanded='true'],html body .glass-action.is-active{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important}html body .glass-search-clear,html body .glass-search-clear:hover{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}html body .glass-action{align-items:center!important;gap:7px!important}html body .glass-action .glass-icon{width:16px!important;height:16px!important;flex:0 0 16px!important;stroke-width:2.2!important}html body .glass-search>.glass-icon{width:16px!important;height:16px!important;flex:0 0 16px!important;margin-right:7px!important}html body .spec-trigger,html body .spec-overlay{display:none!important}html body .curated-hero-kicker{border:1px solid var(--curated-line)!important;border-radius:999px!important}html body .info-hero .curated-hero-action{border:1px solid var(--curated-line)!important;border-radius:999px!important}html body #lightbox.open .lightbox-detail-specs,html body #lightbox.open .lightbox-detail-specs dd,html body #lightbox.open .lightbox-detail-specs dt{font-size:var(--type-body)!important;text-transform:none!important;line-height:1.7!important;letter-spacing:.018em!important}html body .catalog-search-suggestions{display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin:9px 0 0!important;padding:0!important}html body .catalog-search-suggestions[hidden]{display:none!important}html body .catalog-search-pill{appearance:none!important;-webkit-appearance:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:28px!important;padding:0 11px!important;border:1px solid var(--curated-line)!important;border-radius:999px!important;background:transparent!important;color:var(--curated-muted)!important;font-family:var(--font-body)!important;font-size:11px!important;font-weight:400!important;line-height:1!important;letter-spacing:.01em!important;text-transform:none!important;white-space:nowrap!important;box-shadow:none!important}html body .catalog-search-pill:hover{border-color:rgba(0,0,0,.28)!important}html body .catalog-search-pill.is-active{border-color:#111!important;background:#111!important;color:#fff!important}@media (max-width:640px){html body .catalog-search-suggestions{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}html body .catalog-search-suggestions::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}}
+html body .curated-hero-action,html body .curated-hero-action:link,html body .curated-hero-action:visited,html body .curated-hero-action:first-child,html body .curated-hero-action:hover,html body .curated-hero-action:focus-visible{background:transparent!important;color:var(--curated-muted)!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important}html body .glass-search,html body .glass-search:hover,html body .glass-search:focus-within{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}html body .glass-action,html body .glass-action:link,html body .glass-action:hover,html body .glass-action:focus-visible,html body .glass-action[aria-expanded='true'],html body .glass-action.is-active{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important}html body .glass-search-clear,html body .glass-search-clear:hover{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}html body .glass-action{align-items:center!important;gap:7px!important}html body .glass-action .glass-icon{width:16px!important;height:16px!important;flex:0 0 16px!important;stroke-width:2.2!important}html body .glass-search>.glass-icon{width:16px!important;height:16px!important;flex:0 0 16px!important;margin-right:7px!important}html body .spec-trigger,html body .spec-overlay{display:none!important}html body .curated-hero-kicker{border:1px solid var(--curated-line)!important;border-radius:999px!important}html body .info-hero .curated-hero-action{border:1px solid var(--curated-line)!important;border-radius:999px!important}html body #lightbox.open .lightbox-detail-specs,html body #lightbox.open .lightbox-detail-specs dd,html body #lightbox.open .lightbox-detail-specs dt{font-size:var(--type-body)!important;text-transform:none!important;line-height:1.7!important;letter-spacing:.018em!important}
 
-/* Selected quick-search shortcuts use the same site navy. */
-html body .catalog-search-pill:hover{border-color:rgba(10,35,66,.35)!important}
-html body .catalog-search-pill.is-active,
-html body .catalog-search-pill.is-active:hover,
-html body .catalog-search-pill.is-active:focus-visible{border-color:#0a2342!important;background:#0a2342!important;color:#fff!important}
 html body .glass-action.is-active::after{background:#0a2342!important}
 
 /* Info pages: Contact, Terms, Privacy */
@@ -1561,12 +1556,6 @@ body.site-menu-open #catalogControls{opacity:0!important;visibility:hidden!impor
 .sw-menu-toggle.is-open .sw-menu-toggle-bar{background:#fff!important}
 .sw-menu-toggle--product.is-open{z-index:2147483647}
 
-html body .curated-hero-actions.curated-hero-actions--split{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:22px!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important}
-html body .curated-hero-action--browse,html body .curated-hero-action--browse:link,html body .curated-hero-action--browse:visited,html body .curated-hero-action--sell,html body .curated-hero-action--sell:link,html body .curated-hero-action--sell:visited{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;clip-path:none!important;font-size:12px!important;line-height:1.2!important;text-transform:uppercase!important}
-html body .curated-hero-action--browse,html body .curated-hero-action--browse:link,html body .curated-hero-action--browse:visited{color:var(--sw-navy)!important}
-html body .curated-hero-action--sell,html body .curated-hero-action--sell:link,html body .curated-hero-action--sell:visited{color:rgba(10,35,66,.52)!important}
-html body .curated-hero-action--browse:hover,html body .curated-hero-action--browse:focus-visible,html body .curated-hero-action--sell:hover,html body .curated-hero-action--sell:focus-visible{background:transparent!important;opacity:.58!important;outline:0!important}
-
 .desktop-site-nav{display:none}
 .desktop-site-nav-link,.desktop-site-nav-link:link,.desktop-site-nav-link:visited{color:rgba(10,35,66,.5)!important;font-family:var(--font-body,"PP Neue Montreal","Sweet Sans Pro",Arial,sans-serif)!important;font-size:11px!important;font-weight:400!important;line-height:1!important;letter-spacing:.04em!important;text-decoration:none!important;text-transform:uppercase!important}
 .desktop-site-nav-link:hover,.desktop-site-nav-link:focus-visible{color:var(--sw-navy,#0a2342)!important;outline:0!important}
@@ -1593,7 +1582,8 @@ html body #catalogControls .glass-panel-reset:hover,html body #catalogControls .
 html body .status-badge,html body #lightbox .lightbox-status-badge,html body.product-page-open #lightbox.open .lightbox-status-badge{border:1px solid rgba(10,35,66,.14)!important;background:#e7ebef!important;color:rgba(10,35,66,.72)!important;box-shadow:none!important}
 html body #lightbox .lightbox-detail-buy.is-disabled,html body #lightbox .lightbox-detail-buy.is-disabled:hover,html body #lightbox .lightbox-detail-buy.is-disabled:focus,html body #lightbox .lightbox-detail-buy.is-disabled:active,html body.product-page-open #lightbox.open .lightbox-detail-buy.is-disabled,html body.product-page-open #lightbox.open .lightbox-detail-buy.is-disabled:hover,html body.product-page-open #lightbox.open .lightbox-detail-buy.is-disabled:focus,html body.product-page-open #lightbox.open .lightbox-detail-buy.is-disabled:active{border-color:rgba(10,35,66,.16)!important;background:#e7ebef!important;color:var(--sw-text-muted)!important;opacity:1!important;box-shadow:none!important}
 
-/* Status pills share the quick-search shape and frosted treatment. */
+/* Catalogue status labels. */
+html body #gallery .catalog-status-pill{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:0 11px;border:1px solid var(--curated-line);border-radius:999px;font-family:var(--font-body);font-size:11px;font-weight:400;line-height:1;letter-spacing:.01em;text-transform:none;white-space:nowrap;box-shadow:none}
 html body #gallery .coming-soon-badge,html body #gallery .reserved-badge{position:absolute;inset:12px 12px auto auto;z-index:4;max-width:calc(100% - 24px);box-sizing:border-box;pointer-events:none;background:rgba(255,255,255,.68)!important;color:var(--sw-navy,#0a2342)!important;-webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%)}
 html body #gallery .reserved-badge{inset:auto auto 12px 12px;background:rgba(10,35,66,.78)!important;color:#fff!important;border-color:rgba(255,255,255,.24)!important}
 @media(max-width:767px){html body #gallery .coming-soon-badge,html body #gallery .reserved-badge{inset:8px 8px auto auto;max-width:calc(100% - 16px)}html body #gallery .reserved-badge{inset:auto auto 8px 8px}}
@@ -1613,8 +1603,6 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#0a2342)!important}
   .site-menu-popover-link,.site-menu-popover-link:link,.site-menu-popover-link:visited{min-height:58px;font-size:13px!important}
   .site-menu-connect{padding-top:24px}
   .site-menu-newsletter{margin-top:22px}
-  html body .curated-hero-actions.curated-hero-actions--split{gap:20px!important}
-  html body .curated-hero-action--browse,html body .curated-hero-action--browse:link,html body .curated-hero-action--browse:visited,html body .curated-hero-action--sell,html body .curated-hero-action--sell:link,html body .curated-hero-action--sell:visited{font-size:11px!important}
   html body #catalogControls .glass-search-input{font-size:var(--type-body)!important}
   html body #catalogControls .glass-control-panel{top:45px!important;width:min(264px,calc(100vw - 20px))!important;max-height:min(72vh,500px)!important;padding:13px 14px 11px!important}
   html body #catalogControls .glass-control-panel--sort{padding-bottom:7px!important}
@@ -1624,15 +1612,10 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#0a2342)!important}
   html body #lightbox.open .lightbox-detail-specs,html body #lightbox.open .lightbox-detail-specs dd,html body #lightbox.open .lightbox-detail-specs dt,html body.product-page-open #lightbox.open .lightbox-detail-specs,html body.product-page-open #lightbox.open .lightbox-detail-specs dd,html body.product-page-open #lightbox.open .lightbox-detail-specs dt{font-size:var(--type-control)!important;line-height:1.55!important;letter-spacing:.018em!important}
 }
 
-@media (max-width:350px){
-  html body .curated-hero-actions.curated-hero-actions--split{gap:18px!important}
-}
-
 @media (min-width:768px){
   #swMenuToggle,#lightboxMenuToggle,.site-menu-popover{display:none!important}
   .desktop-site-nav{position:absolute;left:50%;top:50%;z-index:22;display:flex;align-items:center;justify-content:center;gap:22px;transform:translate(-50%,-50%)}
-  html body #catalogControls .glass-search-input,html body #catalogControls .glass-action,html body #catalogControls .catalog-search-pill{font-size:var(--type-body)!important}
-  html body #catalogControls .catalog-search-pill{min-height:30px!important;padding-right:12px!important;padding-left:12px!important}
+  html body #catalogControls .glass-search-input,html body #catalogControls .glass-action{font-size:var(--type-body)!important}
   .desktop-site-nav--product{position:absolute;top:calc(var(--site-control-top) + (var(--site-control-size) / 2));z-index:2147483647}
 }
 </style>
@@ -1728,8 +1711,8 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#0a2342)!important}
     return replacement;
   }
   function syncPrimaryHeading(){
-    const selectors = ['#catalogIntroTitle','#infoTitle','.sell-hero-title','.journal-hero-title','#lightboxDetailTitle','.journal-entry-title'];
-    let primarySelector = '#catalogIntroTitle';
+    const selectors = ['#infoTitle','.sell-hero-title','.journal-hero-title','#lightboxDetailTitle','.journal-entry-title'];
+    let primarySelector = '';
     if(activeWatch) primarySelector = '#lightboxDetailTitle';
     else if(document.body.classList.contains('journal-entry-active')) primarySelector = '.journal-entry-title';
     else if(document.body.classList.contains('sell-active')) primarySelector = '.sell-hero-title';
@@ -1852,39 +1835,6 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#0a2342)!important}
       productLightbox.appendChild(productMenu);
     }
 
-    if(buyPage && !$('catalogIntro')){
-      const intro = document.createElement('section');
-      intro.className = 'curated-hero';
-      intro.id = 'catalogIntro';
-      intro.setAttribute('aria-labelledby','catalogIntroTitle');
-      intro.innerHTML = [
-        '<h1 class="curated-hero-title" id="catalogIntroTitle">Curator of modern and vintage timepieces.</h1>',
-        '<p class="curated-hero-copy">Whether you’re an avid collector, marking a special occasion or simply looking for a new watch, we hope you find something you love.</p>',
-        '<div class="curated-hero-actions curated-hero-actions--split" aria-label="Shop or sell a watch">',
-          '<a class="curated-hero-action curated-hero-action--browse" href="#gallery">BUY</a>',
-          '<a class="curated-hero-action curated-hero-action--sell" href="/sell/">SELL</a>',
-        '</div>'
-      ].join('');
-      buyPage.insertBefore(intro,buyPage.firstChild);
-
-      const browseCollection = intro.querySelector('.curated-hero-action--browse');
-      browseCollection?.addEventListener('click', (event) => {
-        event.preventDefault();
-        const firstProductCard = gallery?.querySelector('.card');
-        const scrollTarget = firstProductCard || gallery;
-        if(!scrollTarget) return;
-
-        const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        scrollTarget.scrollIntoView({
-          behavior: reduceMotion ? 'auto' : 'smooth',
-          block: 'start'
-        });
-
-        if(window.history?.replaceState){
-          window.history.replaceState(null, '', '#gallery');
-        }
-      });
-    }
   }
 
   function moveSiteFooterIntoProduct(){
@@ -1921,7 +1871,6 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#0a2342)!important}
           '</button>',
         '</div>',
       '</form>',
-      '<div class="catalog-search-suggestions" id="catalogSearchSuggestions" hidden></div>',
       '<div class="glass-control-panel" id="catalogFilterPanel" hidden>',
         '<fieldset><legend>Availability</legend>',
           '<label class="glass-option"><span>Available</span><input id="catalogAvailableFilter" type="checkbox" checked></label>',
@@ -1954,7 +1903,6 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#0a2342)!important}
     const soldFilter = $('catalogSoldFilter');
     const filterReset = $('catalogFilterReset');
     const resultCount = $('catalogResultCount');
-    const suggestionPills = $('catalogSearchSuggestions');
     const panels = [filterPanel, sortPanel];
 
     function closePanels(){
@@ -1995,7 +1943,6 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#0a2342)!important}
       if(selectedSort) selectedSort.checked = true;
       filterButton.classList.toggle('is-active', !(showAvailable && showSold));
       sortButton.classList.toggle('is-active', currentSort !== 'newly-listed');
-      syncSuggestionPills();
     }
     function applySearch(){
       searchQuery = searchInput.value.trim();
@@ -2008,7 +1955,6 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#0a2342)!important}
       showSold = soldFilter.checked;
       resetLimit();
       render();
-      renderSuggestionPills();
       sync();
     }
     const searchSoon = debounce(applySearch, 120);
@@ -2032,60 +1978,14 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#0a2342)!important}
     });
     document.addEventListener('click', (event) => { if(!host.contains(event.target)) closePanels(); });
     window.addEventListener('resize', debounce(positionOpenPanels, 100), { passive:true });
-    function buildSuggestionItems(){
-      const source = watches.filter(w => {
-        const s = status(w);
-        const available = s !== 'sold';
-        const soldish = s === 'sold';
-        return (showAvailable && available) || (showSold && soldish);
-      });
-      const brandCounts = new Map();
-      source.forEach(w => {
-        const brand = String(w.brand || '').trim();
-        if(brand) brandCounts.set(brand, (brandCounts.get(brand) || 0) + 1);
-      });
-      const brands = Array.from(brandCounts, ([label, count]) => ({label, query:label, count}))
-        .filter(item => POPULAR_BRANDS.has(normalizeText(item.label)))
-        .sort((a,b) => b.count - a.count || a.label.localeCompare(b.label));
-      const used = new Set(brands.map(item => normalizeText(item.label)));
-      const keywords = SUGGESTION_KEYWORDS
-        .filter(item => !used.has(normalizeText(item.label)))
-        .filter(item => source.some(w => matchesCatalogSearch(w._search, item.query)));
-      return brands.concat(keywords);
-    }
-    function renderSuggestionPills(){
-      if(!suggestionPills) return;
-      const items = buildSuggestionItems();
-      suggestionPills.hidden = !items.length;
-      suggestionPills.innerHTML = items.map(item => '<button class="catalog-search-pill" type="button" data-query="' + escapeHtml(item.query) + '">' + escapeHtml(item.label) + '</button>').join('');
-      suggestionPills.querySelectorAll('.catalog-search-pill').forEach(button => {
-        button.addEventListener('click', () => {
-          const query = button.getAttribute('data-query') || '';
-          const active = normalizeText(searchInput.value) === normalizeText(query);
-          searchInput.value = active ? '' : query;
-          applySearch();
-          try { searchInput.focus({preventScroll:true}); } catch(e){ searchInput.focus(); }
-        });
-      });
-      syncSuggestionPills();
-    }
-    function syncSuggestionPills(){
-      if(!suggestionPills) return;
-      const activeQuery = normalizeText(searchInput.value || searchQuery || '');
-      suggestionPills.querySelectorAll('.catalog-search-pill').forEach(button => {
-        button.classList.toggle('is-active', normalizeText(button.getAttribute('data-query')) === activeQuery);
-      });
-    }
     catalogControlsApi = {
       closePanels,
       sync,
-      renderSuggestions: renderSuggestionPills,
       updateCount(count){
         if(resultCount) resultCount.textContent = count + (count === 1 ? ' watch shown' : ' watches shown');
       }
     };
     sync();
-    renderSuggestionPills();
   }
 
   const REF_FIELDS = ['reference','ref','referenceNumber','referenceNo','reference number','modelReference','modelRef','model reference','watch reference','manufacturer reference','mpn','Reference','Reference Number','Reference No','Model Reference','MPN'];
@@ -2562,7 +2462,6 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#0a2342)!important}
     lastCatalogRaw = raw;
     prepare(raw);
     render();
-    if(catalogControlsApi && catalogControlsApi.renderSuggestions) catalogControlsApi.renderSuggestions();
     if(activeWatch){
       const updated = watchesById.get(String(activeWatch.listingId || activeWatch.id));
       if(updated && isComingSoon(updated)){
@@ -2596,10 +2495,6 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#0a2342)!important}
     return loadPromise;
   }
 
-  const SUGGESTION_KEYWORDS = [{label:"Men's",query:"Men's"},{label:"Women's",query:"Women's"},{label:"Chronograph",query:"Chronograph"},{label:"Diver",query:"Diver"},{label:"Pilot",query:"Pilot"},{label:"GMT",query:"GMT"},{label:"Dress",query:"Dress"},{label:"Moonphase",query:"Moonphase"},{label:"Perpetual Calendar",query:"Perpetual Calendar"},{label:"Skeleton",query:"Skeleton"},{label:"Tourbillon",query:"Tourbillon"}];
-  // Only well-known brand names are offered as quick-search pills — niche
-  // collabs/one-offs still show up in normal search, just not as a pill.
-  const POPULAR_BRANDS = new Set(['rolex','omega','tudor','cartier','patek philippe','audemars piguet','iwc','iwc schaffhausen','jaeger-lecoultre','breitling','panerai','zenith','tag heuer','longines','vacheron constantin','grand seiko','seiko','hublot','breguet','chopard','bell & ross'].map(normalizeText));
   function genderQueryKind(query){
     const q = normalizeText(query);
     if(['women','womens','women s','ladies','lady'].includes(q)) return 'women';
@@ -2740,8 +2635,8 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#0a2342)!important}
       <div class="image ${sold ? 'sold' : ''} ${reserved ? 'reserved' : ''} ${available ? 'available' : ''}">
         <img src="${escapeHtml(gridSrc)}" ${gridSet ? `srcset="${escapeHtml(gridSet)}"` : ''} alt="${escapeHtml(name)} (${escapeHtml(watch.listingId)})" loading="${eager ? 'eager' : 'lazy'}" fetchpriority="${priority ? 'high' : 'auto'}" decoding="async" sizes="${gridImageSizes()}" width="800" height="1000" draggable="false" oncontextmenu="return false;" ondragstart="return false;" oncopy="return false;" oncut="return false;" onselectstart="return false;">
         ${available ? `<a class="merchant-product-link" href="${escapeHtml(watch.productLink)}" aria-label="Product link for ${escapeHtml(name)}"></a>` : ''}
-        ${comingSoon ? '<div class="coming-soon-badge catalog-search-pill">Coming soon</div>' : ''}
-        ${reserved ? '<div class="reserved-badge catalog-search-pill">Reserved</div>' : ''}
+        ${comingSoon ? '<div class="coming-soon-badge catalog-status-pill">Coming soon</div>' : ''}
+        ${reserved ? '<div class="reserved-badge catalog-status-pill">Reserved</div>' : ''}
         ${available ? `<button class="spec-trigger" type="button" aria-expanded="false"><span>SPEC ↑</span></button><div class="spec-overlay" aria-hidden="true"><button class="spec-hide" type="button" aria-label="Hide specifications"><span>HIDE ↓</span></button><div class="spec-list">${specRows.map(([label,value]) => `<div class="spec-row"><span class="spec-label">${escapeHtml(label)}</span><span class="spec-value${label === 'YEAR' ? ' spec-year-value' : ''}">${escapeHtml(formatSpecValue(label, value))}</span></div>`).join('')}</div></div>` : ''}
       </div>
       <div class="info"><div class="title"><div class="listing-brand">${escapeHtml(String(watch.brand || '').toUpperCase())}</div><div class="listing-title">${escapeHtml(listingTitle)}</div><div class="listing-details"><div class="listing-reference">${reference ? escapeHtml(reference) : ''}</div><div class="listing-meta" aria-label="${escapeHtml([year, caseSize].filter(Boolean).join(', '))}">${year ? `<span class="listing-year" aria-hidden="true">${escapeHtml(year)}</span>` : ''}${year && caseSize ? '<span class="listing-meta-dot" aria-hidden="true"></span>' : ''}${caseSize ? `<span aria-hidden="true">${escapeHtml(caseSize)}</span>` : ''}</div></div></div><div class="info-right"><div class="price"${priceOnRequest ? ' aria-label="Price on request"' : ''}>${priceOnRequest ? '<span class="price-long" aria-hidden="true">PRICE ON REQUEST</span><span class="price-short" aria-hidden="true">POR</span>' : escapeHtml(price)}</div></div></div>
