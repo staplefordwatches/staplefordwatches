@@ -88,7 +88,7 @@ test('coming soon cards have a badge, no price, no link and no keyboard controls
   for (const status of ['Coming soon', ' COMING SOON ']) {
     for (const price of [10000, '']) {
       const card = cardHtml({ ...watch, status, price, productLink: '/watches/test-sw999/' }, 0);
-      assert.match(card, /class="coming-soon-badge catalog-status-pill">Coming soon<\/div>/);
+      assert.match(card, /class="coming-soon-badge catalog-search-pill">Coming soon<\/div>/);
       assert.doesNotMatch(card, /<a\b|<button\b|tabindex=|role="button"|data-product-link=|is-clickable/);
       assert.doesNotMatch(card, /£|PRICE ON REQUEST|POR/);
     }
@@ -99,7 +99,7 @@ test('coming soon cards have a badge, no price, no link and no keyboard controls
   assert.match(available, /£10000/);
   assert.doesNotMatch(available, /Coming soon/);
   assert.match(cardHtml({ ...watch, status: 'Sold' }, 0), />SOLD</);
-  assert.match(cardHtml({ ...watch, status: 'Reserved' }, 0), /class="reserved-badge catalog-status-pill">Reserved<\/div>/);
+  assert.match(cardHtml({ ...watch, status: 'Reserved' }, 0), /class="reserved-badge catalog-search-pill">Reserved<\/div>/);
 });
 
 test('all attempts to open a coming soon product stop before opening the detail view', () => {

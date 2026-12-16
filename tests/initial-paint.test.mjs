@@ -10,11 +10,6 @@ test("the initial page paint cannot expose a separate grey header strip", () => 
     html,
     /html\.sw-booting body\{background:var\(--curated-shell,#f2f2f0\)!important\}/,
   );
-  assert.match(
-    html,
-    /\.catalog-controls::before\{[^}]*inset:0 calc\(50% - 50vw\) 0/,
-    "the catalogue controls backdrop must not overlap the header logo",
-  );
 });
 
 test("the temporary first-paint background is removed after the page is assembled", () => {

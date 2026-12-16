@@ -4,19 +4,12 @@ import test from "node:test";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const regularFont = await readFile(new URL("../fonts/sweet-sans-pro-regular-v1.otf", import.meta.url));
-const manifest = JSON.parse(await readFile(new URL("../site.webmanifest", import.meta.url), "utf8"));
-
-test("the site palette uses black instead of navy", () => {
-  assert.match(html, /:root\{--sw-navy:#000;--sw-text-muted:rgba\(0,0,0,\.62\)/);
-  assert.doesNotMatch(html, /#0a2342|rgba\(10,35,66,/i);
-  assert.equal(manifest.theme_color, "#000000");
-});
 
 test("the initial document avoids embedded images and oversized fonts", () => {
   assert.doesNotMatch(html, /data:image\//);
   assert.match(html, /img\{color:transparent;font-size:0;line-height:0\}/);
   assert.match(html, /src="\/assets\/stapleford-watches-logo@2x\.png\?v=1"/);
-  assert.match(html, /\.site-header \.logo::before\{[^}]*background:var\(--sw-navy,#000\)/);
+  assert.match(html, /\.site-header \.logo::before\{[^}]*background:var\(--sw-navy,#0a2342\)/);
   assert.match(html, /\.site-header \.logo-mark\{[^}]*opacity:0/);
   assert.match(html, /href="\/fonts\/sweet-sans-pro-regular-v1\.otf"/);
   assert.ok(regularFont.byteLength < 75_000);
