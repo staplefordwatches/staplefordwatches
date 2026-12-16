@@ -14,6 +14,10 @@ test("the home route uses dedicated desktop and mobile hero compositions", () =>
   assert.match(html, /\.landing-page\{[^}]*height:100svh[^}]*min-height:100svh/);
   assert.match(html, /body\.home-active \.site-header\{[^}]*position:absolute[^}]*background:transparent/);
   assert.match(html, /\.landing-shop\{[^}]*background:rgba\(0,0,0,\.68\)/);
+  assert.match(html, /\.landing-watch-link\{[^}]*color:rgba\(0,0,0,\.42\)/);
+  assert.match(html, /watchLink\.textContent = 'HEUER AUTAVIA 7763C • AVAILABLE SOON'/);
+  assert.match(html, /watchLink\.target = '_blank'/);
+  assert.match(html, /hero-mobile-1152\.jpg'[\s\S]*hero-desktop-2048\.jpg'/);
   assert.match(html, /button\.textContent = 'SHOP'/);
   assert.match(html, /gallery\.scrollIntoView\(\{ behavior:reduceMotion \? 'auto' : 'smooth', block:'start' \}\)/);
 });
