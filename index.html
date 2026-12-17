@@ -1650,7 +1650,12 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-panel)!important}
 @media(prefers-reduced-motion:no-preference){#catalogSearchInput::placeholder{transition:opacity .15s ease}}
 @media(forced-colors:active){#catalogControls #catalogSearchInput:focus-visible{outline:2px solid Highlight!important}}
 #catalogToolbar .glass-search{background:transparent;border:0;padding:0;min-width:0}
-html body #catalogControls #catalogSearchInput{font-size:14px!important;color:#111!important;padding:0}
+#catalogToolbar .catalog-search-field{display:flex;align-items:center;min-width:0;flex:1;height:40px;overflow:hidden}
+html body #catalogControls #catalogSearchInput{font-size:11px!important;font-weight:500!important;letter-spacing:.055em!important;color:#111!important;padding:0}
+@supports (-webkit-touch-callout:none){
+  /* Keep the native input at 16px on iOS while rendering its text at 11px. */
+  html body #catalogControls #catalogSearchInput{font-size:16px!important;flex:0 0 145.454545%;height:58px;transform:scale(.6875);transform-origin:left center}
+}
 #catalogToolbar .glass-actions{gap:clamp(16px,2.5vw,32px)}
 html body #catalogToolbar .glass-action{padding:0!important;width:auto!important;min-width:44px;border:0!important;background:transparent!important;color:#111!important;font-weight:500!important;gap:6px;opacity:1}
 html body #catalogToolbar .glass-action .glass-icon{display:none!important}
@@ -1660,12 +1665,12 @@ html body #catalogToolbar .glass-action-label{display:inline-flex!important;alig
 html body #catalogToolbar .glass-action.is-active:after{display:none!important}
 #catalogControls button:focus-visible{outline:1px solid currentColor!important;outline-offset:-1px}
 @media(max-width:640px){
-html body #catalogControls #catalogSearchInput{font-size:16px!important}
+
 
 #catalogToolbar .glass-search{gap:5px}
 #catalogToolbar .glass-actions{gap:12px}
 }
-#catalogSearchInput::placeholder{font-size:11px!important;font-weight:500;letter-spacing:.055em!important;color:#111;opacity:1}
+#catalogSearchInput::placeholder{font-size:inherit!important;font-weight:500;letter-spacing:.055em!important;color:#111;opacity:1}
 /* Catalogue drawer */
 html:has(#watchDrawer[open]),body:has(#watchDrawer[open]){overflow:hidden}
 #watchDrawer{position:fixed;inset:0 0 0 auto;width:min(440px,100%);height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:none;background:white;color:#101010;font:400 14px/1.4 var(--font-body);box-sizing:border-box}
@@ -2002,7 +2007,7 @@ html:has(#watchDrawer[open]),body:has(#watchDrawer[open]){overflow:hidden}
     host.innerHTML = [
       '<form class="glass-toolbar" id="catalogToolbar" role="search" aria-label="Search, filter and sort watches">',
         '<div class="glass-search">',
-          '<input class="glass-search-input" id="catalogSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="SEARCH" aria-label="Search">',
+          '<span class="catalog-search-field"><input class="glass-search-input" id="catalogSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="SEARCH" aria-label="Search"></span>',
           '<button class="glass-search-clear" id="catalogSearchClear" type="button" aria-label="Clear search" hidden>×</button>',
         '</div>',
         '<div class="glass-actions">',
