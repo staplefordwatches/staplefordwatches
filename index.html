@@ -1164,7 +1164,7 @@ html{scroll-behavior:smooth}
 .curated-hero-action:first-child{flex:1 1 100%;background:var(--sw-navy);color:#fff!important}
 .curated-hero-action:hover{opacity:.7}
 
-html body .catalog-controls{position:relative!important;top:auto!important;z-index:120!important;width:min(calc(100% - 32px),var(--max-width))!important;margin:0 auto!important;padding:0 0 clamp(28px,3vw,40px)!important}
+html body .catalog-controls{position:relative!important;top:auto!important;z-index:120!important;width:min(calc(100% - 32px),var(--max-width))!important;margin:0 auto!important;padding:0 0 6px!important}
 html body .catalog-controls::before{content:"";position:absolute;z-index:-1;inset:-18px calc(50% - 50vw) 0;background:var(--curated-shell);pointer-events:none}
 html body .glass-toolbar{display:grid!important;grid-template-columns:minmax(0,290px) auto;align-items:center!important;justify-content:space-between!important;gap:8px;min-height:40px!important;padding:0!important}
 html body .glass-search{align-self:center!important;width:100%;height:40px!important;padding:0 14px;border:1px solid var(--curated-line);border-radius:0;background:#fff}
@@ -1186,7 +1186,7 @@ html body .glass-control-panel{top:calc(100% - 4px)!important;border-radius:14px
   .curated-hero-copy{max-width:420px;margin-top:16px;font-size:14px}
   .curated-hero-actions{width:auto;margin-top:25px}
   .curated-hero-action,.curated-hero-action:link,.curated-hero-action:visited{font-size:11px!important}
-  html body .catalog-controls{width:calc(100% - 20px)!important;padding-bottom:22px!important}
+  html body .catalog-controls{width:calc(100% - 20px)!important;padding-bottom:4px!important}
   html body .glass-toolbar{grid-template-columns:minmax(0,1fr) auto;align-items:center!important;gap:7px}
   html body .glass-search{min-width:0;padding:0 11px}
   html body .glass-actions{align-items:center!important;gap:6px;height:40px!important}
@@ -1691,21 +1691,24 @@ html:has(#watchDrawer[open]),body:has(#watchDrawer[open]){overflow:hidden}
 #watchDrawer summary small{margin-left:auto;max-width:58%;font-size:12px;text-transform:none;font-weight:400;letter-spacing:0;color:#606060;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #watchDrawer details[open] small{visibility:hidden}
 #watchDrawer .wd-options{padding:0 0 18px}
-#watchDrawer .wd-line{position:relative;min-height:44px;gap:12px;cursor:pointer;font-size:14px}
+#watchDrawer .wd-line{position:relative;min-height:46px;padding:0 14px;gap:12px;cursor:pointer;font-size:14px}
 #watchDrawer .wd-line span{flex:1}
 #watchDrawer .wd-line input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 #watchDrawer .wd-line::after{content:"";width:6px;height:12px;margin:0 5px;transform:translateY(-2px) rotate(45deg);border:solid transparent;border-width:0 1.5px 1.5px 0}
 #watchDrawer .wd-line:has(:checked)::after{border-color:currentColor}
-#watchDrawer .wd-line:has(:checked){font-weight:500}
+#watchDrawer .wd-line:has(:checked){font-weight:500;background:#f0f0ee}
+#watchDrawer details:not([open]) summary{color:#454545}
+#watchDrawer details[open] summary{font-weight:600}
+@media(hover:hover){#watchDrawer .wd-line:hover:not(:has(:checked)){background:#f8f8f7}}
 #watchDrawer .wd-line:has(:focus-visible){outline:1px solid;outline-offset:1px}
 #watchDrawer .wd-line:hover span{color:#555}
 #watchDrawer .wd-line em{font:400 12px var(--font-body);color:#666;font-variant-numeric:tabular-nums}
 #watchDrawer .wd-range{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:4px 0 24px}
 #watchDrawer .wd-range label{min-width:0;color:#555;font-size:12px}
 #watchDrawer .wd-range select{font-family:inherit;border-radius:0;cursor:pointer}
-#watchDrawer .wd-range input,#watchDrawer .wd-range select{display:block;width:100%;padding:10px 0;background:white;color:black;font-size:16px;border:0;}
+#watchDrawer .wd-range input,#watchDrawer .wd-range select{display:block;width:100%;height:46px;margin-top:7px;padding:0 12px;background:#f0f0ee;color:black;font-size:16px;border:0;}
 #watchDrawer .wd-foot{padding:14px 7% calc(22px + env(safe-area-inset-bottom))}
-#watchDrawer .wd-reset{min-height:40px;font-size:12px;text-decoration:none;font-weight:500}
+#watchDrawer .wd-reset{min-height:44px;margin-bottom:4px;font-size:12px;text-decoration:none;font-weight:500}
 #watchDrawer .wd-apply{display:block;background:#000;color:white;height:54px;width:100%;font-size:12px;letter-spacing:.075em;text-transform:uppercase;font-weight:500}
 #watchDrawer .wd-apply:disabled{background:#e7e7e7;color:#555;cursor:default}
 #watchDrawer .wd-apply:focus-visible{outline-color:#000}
