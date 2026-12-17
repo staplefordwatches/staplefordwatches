@@ -1660,10 +1660,11 @@ html body #catalogToolbar .glass-action.is-active:after{display:none!important}
 #catalogControls button:focus-visible{outline:1px solid currentColor!important;outline-offset:-1px}
 @media(max-width:640px){
 html body #catalogControls #catalogSearchInput{font-size:16px!important}
-#catalogSearchInput::placeholder{font-size:13px!important}
+
 #catalogToolbar .glass-search{gap:5px}
 #catalogToolbar .glass-actions{gap:12px}
 }
+#catalogSearchInput::placeholder{font-size:11px!important;font-weight:500;letter-spacing:.055em!important;color:#111;opacity:1}
 /* Catalogue drawer */
 html:has(#watchDrawer[open]),body:has(#watchDrawer[open]){overflow:hidden}
 #watchDrawer{position:fixed;inset:0 0 0 auto;width:min(440px,100%);height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:none;background:white;color:#101010;font:400 14px/1.4 var(--font-body);box-sizing:border-box}
@@ -1995,8 +1996,7 @@ html:has(#watchDrawer[open]),body:has(#watchDrawer[open]){overflow:hidden}
     host.innerHTML = [
       '<form class="glass-toolbar" id="catalogToolbar" role="search" aria-label="Search, filter and sort watches">',
         '<div class="glass-search">',
-          '<svg class="glass-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.25"></circle><path d="m15.2 15.2 5 5"></path></svg>',
-          '<input class="glass-search-input" id="catalogSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Search" aria-label="Search">',
+          '<input class="glass-search-input" id="catalogSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="SEARCH" aria-label="Search">',
           '<button class="glass-search-clear" id="catalogSearchClear" type="button" aria-label="Clear search" hidden>×</button>',
         '</div>',
         '<div class="glass-actions">',
