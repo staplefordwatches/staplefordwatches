@@ -1230,7 +1230,7 @@ html body>main.info-page{flex:1 0 auto!important;width:100%!important;display:fl
 body.legal-info-active .info-body{width:min(calc(100% - 32px),720px);max-width:720px;margin:0 auto;padding:0 0 72px;background:var(--curated-shell,#f2f2f0)!important}
 .info-inline-link{color:var(--sw-navy);text-decoration:underline;text-underline-offset:2px}
 .info-inline-link:hover{opacity:.68}
-@media (min-width:768px){.info-hero--contact + .info-body{text-align:center}}
+body.legal-info-active #infoHero.glass-sr-only + .info-body{padding-top:clamp(28px,4vw,32px)}
 .info-policy h3{margin:32px 0 10px;font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--sw-navy)}
 .info-policy h3:first-child{margin-top:0}
 .info-policy p{margin:0 0 14px;font-family:var(--font-body);font-size:14px;font-weight:400;line-height:1.7;letter-spacing:.01em;color:rgba(0,0,0,.72)}
@@ -3233,11 +3233,9 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-panel)!important}
   const INFO_PATHS = { '/contact/':'contact', '/sell/':'sell', '/delivery/':'delivery', '/returns/':'returns', '/returns-policy/':'returns', '/refund-policy/':'returns', '/terms-and-conditions/':'terms', '/terms/':'terms', '/tcs/':'terms', '/terms-conditions/':'terms', '/privacy-policy/':'privacy', '/privacy/':'privacy', '/journal/':'journal' };
   const INFO_CONTENT = {
     contact:{
-      variant:'contact',
+      variant:'legal',
       showKicker:false,
-      title:'Get in touch.',
-      copy:['For product questions, order support, sourcing requests, selling enquiries or returns, contact Stapleford Watches directly.'],
-      actions:[{ label:'Email us', href:'mailto:ben@staplefordwatches.co.uk' },{ label:'Chat to us', href:'https://wa.me/447438196047', external:true }],
+      title:'Contact',
       body:['<h3>Customer service</h3>','<p>Email: <a class="info-inline-link" href="mailto:ben@staplefordwatches.co.uk">ben@staplefordwatches.co.uk</a><br>Telephone / WhatsApp: <a class="info-inline-link" href="tel:+447438196047">+44 7438 196047</a></p>','<h3>Business address</h3>','<p>Stapleford Watches<br>124 City Road<br>London<br>EC1V 2NX<br>United Kingdom</p>','<p>VAT registration number: GB 520 4679 02</p>']
     },
     "delivery": {
@@ -3410,7 +3408,7 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-panel)!important}
     const data = INFO_CONTENT[key];
     if(!data || !infoHero || !infoHeroKicker || !infoTitle || !infoCopy || !infoActions || !infoBody) return;
     infoHero.classList.toggle('info-hero--legal', data.variant === 'legal');
-     infoHero.classList.toggle('info-hero--contact', data.variant === 'contact');
+    infoHero.classList.toggle('glass-sr-only', key === 'contact');
     infoHeroKicker.hidden = !data.showKicker;
     infoTitle.innerHTML = data.title;
     infoCopy.innerHTML = (data.copy || []).join(' ');
