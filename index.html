@@ -1707,6 +1707,10 @@ html:has(#watchDrawer[open]),body:has(#watchDrawer[open]){overflow:hidden}
 #watchDrawer .wd-range label{min-width:0;color:#555;font-size:12px}
 #watchDrawer .wd-range select{font-family:inherit;border-radius:0;cursor:pointer}
 #watchDrawer .wd-range input,#watchDrawer .wd-range select{display:block;width:100%;height:46px;margin-top:7px;padding:0 12px;background:#f0f0ee;color:black;font-size:16px;border:0;}
+#watchDrawer .wd-range :is(input,select):focus{outline:none;box-shadow:none;background:#e3e3e0}
+#watchDrawer .wd-range label:focus-within{color:#111;font-weight:500;position:relative}
+#watchDrawer .wd-range label:focus-within::after{content:"";position:absolute;right:2px;top:5px;width:6px;height:6px;border-radius:50%;background:currentColor}
+@media(forced-colors:active){#watchDrawer .wd-range :is(input,select):focus{outline:2px solid Highlight}}
 #watchDrawer .wd-foot{padding:14px 7% calc(22px + env(safe-area-inset-bottom))}
 #watchDrawer .wd-reset{min-height:44px;margin-bottom:4px;font-size:12px;text-decoration:none;font-weight:500}
 #watchDrawer .wd-apply{display:block;background:#000;color:white;height:54px;width:100%;font-size:12px;letter-spacing:.075em;text-transform:uppercase;font-weight:500}
