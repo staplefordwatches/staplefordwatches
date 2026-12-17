@@ -1653,8 +1653,8 @@ body:has(#buyPage:not([hidden])) > .site-header,
 #catalogControls #catalogSearchInput:focus::placeholder{opacity:0}
 @media(prefers-reduced-motion:no-preference){#catalogSearchInput::placeholder{transition:opacity .15s ease}}
 @media(forced-colors:active){#catalogControls #catalogSearchInput:focus-visible{outline:2px solid Highlight!important}}
-#catalogToolbar .glass-search{background:rgba(0,0,0,.05);border:0;border-radius:0;box-shadow:none;padding:0 12px;min-width:0;box-sizing:border-box}
-#catalogToolbar .glass-search:focus-within{background:rgba(0,0,0,.08)}
+html body #catalogControls #catalogToolbar .glass-search{background:rgba(0,0,0,.05)!important;border:0;border-radius:0;box-shadow:none;padding:0 12px;min-width:0;box-sizing:border-box}
+html body #catalogControls #catalogToolbar .glass-search:focus-within{background:rgba(0,0,0,.08)!important}
 #catalogToolbar .catalog-search-field{display:flex;align-items:center;min-width:0;flex:1;height:40px;overflow:hidden}
 html body #catalogControls #catalogSearchInput{font-size:11px!important;font-weight:500!important;letter-spacing:.055em!important;color:#111!important;padding:0}
 @supports (-webkit-touch-callout:none){
