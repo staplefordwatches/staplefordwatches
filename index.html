@@ -1149,7 +1149,7 @@ html body .lightbox.open #lightboxDetailSpecs .spec-year-value,
 html body.product-page-open #lightbox.open #lightboxDetailSpecs .spec-year-value{text-transform:none!important}
 
 /* Curated editorial masthead */
-:root{--sw-navy:#000000;--sw-panel:#293133;--sw-text-muted:rgba(0,0,0,.62);--curated-shell:#f2f2f0;--curated-line:rgba(0,0,0,.12);--curated-muted:rgba(0,0,0,.58)}
+:root{--sw-navy:#000000;--sw-panel:#191C1E;--sw-text-muted:rgba(0,0,0,.62);--curated-shell:#f2f2f0;--curated-line:rgba(0,0,0,.12);--curated-muted:rgba(0,0,0,.58)}
 
 html{scroll-behavior:smooth}
 
@@ -1551,7 +1551,14 @@ body{min-height:100dvh!important}
 .site-menu-connect-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .site-menu-connect-link,.site-menu-connect-link:link,.site-menu-connect-link:visited{color:#000!important;font-family:var(--font-body,"PP Neue Montreal","Sweet Sans Pro",Arial,sans-serif)!important;font-size:11px!important;font-weight:500!important;line-height:1.2!important;letter-spacing:.04em!important;text-decoration:none!important;text-transform:uppercase!important;white-space:nowrap}
 .site-menu-connect-link:hover,.site-menu-connect-link:focus-visible{opacity:.6;outline:0}
-.site-menu-newsletter{display:flex;flex-direction:column;gap:0;width:100%;margin-top:24px;padding:0 4px}
+.site-menu-newsletter .sw-footer-newsletter-title,.site-menu-newsletter .sw-footer-newsletter-note,.site-menu-newsletter .sw-footer-newsletter-input::placeholder{color:rgba(0,0,0,.62)}
+.site-menu-newsletter .sw-footer-newsletter-input{color:#000;border-color:rgba(0,0,0,.48)}
+.site-menu-newsletter .sw-footer-newsletter-input:focus{border-color:#000}
+.site-menu-newsletter .sw-footer-newsletter-submit{background:#000;border-color:#000;color:#fff}
+.site-menu-newsletter .sw-footer-newsletter-status{color:#000}
+.sw-footer-newsletter-status.is-error{color:#ffd0d0}
+.site-menu-newsletter .sw-footer-newsletter-status.is-error{color:#9f1c1c}
+.site-menu-newsletter{display:flex;flex-shrink:0;flex-direction:column;gap:0;width:100%;margin-top:24px;padding:0 4px}
 body.site-menu-open{overflow:hidden!important}
 body.site-menu-open .site-header{z-index:2147483646!important}
 body.site-menu-open .site-header .logo{visibility:hidden!important}
@@ -3763,7 +3770,7 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-panel)!important}
     const status = form?.parentElement?.querySelector('[data-newsletter-status]');
     if(!status) return;
     status.textContent = message || '';
-    status.style.color = isError ? '#ffd0d0' : '#fff';
+    status.classList.toggle('is-error', Boolean(isError));
   }
 
   function bindNewsletterForms(){
