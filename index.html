@@ -1704,7 +1704,8 @@ html:has(#watchDrawer[open]),body:has(#watchDrawer[open]){overflow:hidden}
 #watchDrawer .wd-line em{font:400 12px var(--font-body);color:#666;font-variant-numeric:tabular-nums}
 #watchDrawer .wd-range{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:4px 0 24px}
 #watchDrawer .wd-range label{min-width:0;color:#555;font-size:12px}
-#watchDrawer .wd-range input{display:block;width:100%;padding:10px 0;background:white;color:black;font-size:16px;border:0;border-bottom:1px solid #777}
+#watchDrawer .wd-range select{font-family:inherit;border-radius:0;cursor:pointer}
+#watchDrawer .wd-range input,#watchDrawer .wd-range select{display:block;width:100%;padding:10px 0;background:white;color:black;font-size:16px;border:0;border-bottom:1px solid #777}
 #watchDrawer .wd-foot{padding:14px 7% calc(22px + env(safe-area-inset-bottom));border-top:1px solid #ddd}
 #watchDrawer .wd-reset{min-height:40px;font-size:12px;text-decoration:underline;text-underline-offset:4px}
 #watchDrawer .wd-apply{display:block;background:#000;color:white;height:54px;width:100%;font-size:12px;letter-spacing:.075em;text-transform:uppercase;font-weight:500}
@@ -2062,11 +2063,37 @@ html:has(#watchDrawer[open]),body:has(#watchDrawer[open]){overflow:hidden}
     function section(id,label,inside,open){
       return '<details data-section="' + id + '"' + (open ? ' open' : '') + '><summary>' + label + '<small></small></summary>' + inside + '</details>';
     }
+    function inventoryYears(){
+      return [...new Set(watches.map(watchYearValue).filter(y=>y>=1000 && y<=new Date().getFullYear()))].sort((a,b)=>a-b);
+    }
+    function updateYearChoices(){
+      const from = body.querySelector('select[name="minYear"]');
+      const to = body.querySelector('select[name="maxYear"]');
+      if(!from || !to) return;
+      const years = inventoryYears();
+      [from,to].forEach((select,i)=>{
+        const key = years.join(',');
+        if(select.dataset.years !== key){
+          const value = select.value;
+          select.options.length = 1;
+          for(const year of (i ? years.slice().reverse() : years)) select.add(new Option(String(year),String(year)));
+          select.value = years.includes(Number(value)) ? value : '';
+          select.dataset.years = key;
+        }
+      });
+      for(const opt of from.options) opt.disabled = !!(opt.value && to.value && +opt.value > +to.value);
+      for(const opt of to.options) opt.disabled = !!(opt.value && from.value && +opt.value < +from.value);
+    }
     function range(type,f){
-      const price = type === 'Price';
       return '<div class="wd-range">' + ['min','max'].map((side,i) => {
         const key = side + type;
-        return '<label>' + (i ? 'To' : 'From') + (price ? ' (£)' : ' year') + '<input type="number" inputmode="numeric" step="' + (price ? 'any' : '1') + '" min="0" placeholder="Any" name="' + key + '" value="' + escapeHtml(String(f[key])) + '"></label>';
+        const label = i ? 'To' : 'From';
+        if(type === 'Year'){
+          const selected = Number(f[key]);
+          const initial = inventoryYears().includes(selected) ? '<option selected value="'+selected+'">'+selected+'</option>' : '';
+          return '<label>'+label+'<select aria-label="'+label+' year" name="'+key+'"><option value="">'+(i?'Latest':'Earliest')+'</option>'+initial+'</select></label>';
+        }
+        return '<label>'+label+' (£)<input type="number" inputmode="numeric" step="any" min="0" placeholder="Any" name="'+key+'" value="'+escapeHtml(String(f[key]))+'"></label>';
       }).join('') + '</div>';
     }
     function populate(clear){
@@ -2091,7 +2118,7 @@ html:has(#watchDrawer[open]),body:has(#watchDrawer[open]){overflow:hidden}
     function draft(){
       const f = blankWatchFilters();
       body.querySelectorAll('input:checked[name="brands"]').forEach(el=>f.brands.push(el.value));
-      body.querySelectorAll('input[type="number"]').forEach(el=>{ f[el.name] = el.value; });
+      body.querySelectorAll('input[type="number"],select').forEach(el=>{ f[el.name] = el.value; });
       return f;
     }
     function preview(){
@@ -2099,6 +2126,7 @@ html:has(#watchDrawer[open]),body:has(#watchDrawer[open]){overflow:hidden}
       let invalid = false;
       if(sorting) count = filteredWatches().length;
       else {
+        updateYearChoices();
         const f = draft();
         const state = body.querySelector('[name="availability"]:checked').value;
         const pool = watches.filter(w => !searchQuery || matchesCatalogSearch(w._search,searchQuery));
@@ -2141,7 +2169,8 @@ html:has(#watchDrawer[open]),body:has(#watchDrawer[open]){overflow:hidden}
     drawer.querySelector('.wd-close').addEventListener('click',closePanels);
     drawer.addEventListener('click',e=>{if(e.target===drawer && e.clientX < drawer.getBoundingClientRect().left) closePanels();});
     drawer.addEventListener('close',()=>{[filterButton,sortButton].forEach(b=>b.setAttribute('aria-expanded','false'));});
-    body.addEventListener('input',preview);
+    body.addEventListener('input',e=>{if(e.target.tagName !== 'SELECT') preview();});
+    body.addEventListener('change',e=>{if(e.target.tagName === 'SELECT') preview();});
     reset.addEventListener('click',()=>populate(true));
     apply.addEventListener('click',()=>{
       if(sorting) currentSort = body.querySelector('[name="sort"]:checked').value;
