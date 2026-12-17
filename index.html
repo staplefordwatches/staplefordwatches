@@ -1542,8 +1542,10 @@ body{min-height:100dvh!important}
 .site-menu-popover--product{z-index:2147483646}
 .site-menu-popover-link,.site-menu-popover-link:link,.site-menu-popover-link:visited{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:0 4px;border-bottom:1px solid rgba(0,0,0,.28);color:#000!important;font-family:var(--font-body,"PP Neue Montreal","Sweet Sans Pro",Arial,sans-serif)!important;font-size:14px!important;font-weight:400!important;line-height:1!important;letter-spacing:.04em!important;text-decoration:none!important;text-transform:uppercase!important}
 .site-menu-popover-link:last-child{border-bottom:0}
-.site-menu-popover-link:hover,.site-menu-popover-link:focus-visible{background:rgba(0,0,0,.1)!important;outline:0!important}
-.site-menu-popover-arrow{display:block;width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.site-menu-popover-link:focus-visible{outline:1px solid currentColor!important;outline-offset:-2px}
+.site-menu-popover-link::after{content:"";flex:0 0 24px;height:4px;border-radius:4px;background:currentColor;clip-path:inset(0 0 0 20px round 2px)}
+.site-menu-popover-link:is(:hover,:focus-visible,:active)::after{clip-path:inset(1px 0 round 2px)}
+@media (prefers-reduced-motion:no-preference){.site-menu-popover-link::after{transition:clip-path .22s cubic-bezier(.22,1,.36,1)}}
 .site-menu-connect{width:100%;margin-top:auto;padding:28px 4px 0}
 .site-menu-connect-label{margin:0 0 10px;color:rgba(0,0,0,.62);font-family:var(--font-body,"PP Neue Montreal","Sweet Sans Pro",Arial,sans-serif);font-size:11px;font-weight:500;line-height:1;letter-spacing:.04em;text-transform:uppercase}
 .site-menu-connect-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
@@ -1799,10 +1801,10 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-panel)!important}
       '</div>'
     ].join('');
     const menuMarkup = [
-      '<a class="site-menu-popover-link" href="/buy/"><span>BUY</span><svg class="site-menu-popover-arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M4 12 12 4"></path><path d="M6 4h6v6"></path></svg></a>',
-      '<a class="site-menu-popover-link" href="/sell/"><span>SELL</span><svg class="site-menu-popover-arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M4 12 12 4"></path><path d="M6 4h6v6"></path></svg></a>',
-      '<a class="site-menu-popover-link" href="/journal/"><span>JOURNAL</span><svg class="site-menu-popover-arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M4 12 12 4"></path><path d="M6 4h6v6"></path></svg></a>',
-      '<a class="site-menu-popover-link" href="/contact/"><span>CONTACT</span><svg class="site-menu-popover-arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M4 12 12 4"></path><path d="M6 4h6v6"></path></svg></a>',
+      '<a class="site-menu-popover-link" href="/buy/"><span>BUY</span></a>',
+      '<a class="site-menu-popover-link" href="/sell/"><span>SELL</span></a>',
+      '<a class="site-menu-popover-link" href="/journal/"><span>JOURNAL</span></a>',
+      '<a class="site-menu-popover-link" href="/contact/"><span>CONTACT</span></a>',
       menuConnectMarkup,
       menuNewsletterMarkup
     ].join('');
