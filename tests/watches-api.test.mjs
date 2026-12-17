@@ -90,7 +90,7 @@ test("watches endpoint returns one compact catalogue and caches the Airtable rea
     const first = await onRequest(makeContext());
     const payload = await first.json();
     const second = await onRequest(makeContext());
-    now += 301 * 1000;
+    now += (60 * 60 * 6 + 1) * 1000;
     const staleContext = makeContext();
     const stale = await onRequest(staleContext);
     const stalePayload = await stale.json();
@@ -132,9 +132,9 @@ test("watches endpoint returns one compact catalogue and caches the Airtable rea
   }
 });
 
-test("watches use a five-minute stale-while-revalidate fallback", async () => {
+test("watches use a six-hour stale-while-revalidate fallback", async () => {
   const source = await readFile(new URL("../functions/api/watches.js", import.meta.url), "utf8");
-  assert.match(source, /freshSeconds: 60 \* 5,/);
+  assert.match(source, /freshSeconds: 60 \* 60 \* 6,/);
   assert.match(source, /blockingRefreshWhenStale: false,/);
   assert.match(source, /browserSeconds: 0,/);
 });
