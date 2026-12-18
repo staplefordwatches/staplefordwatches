@@ -2044,10 +2044,19 @@ html body .site-footer{box-shadow:0 5px 0 5px var(--sw-navy,#0a2342)!important}
         const brand = String(w.brand || '').trim();
         if(brand) brandCounts.set(brand, (brandCounts.get(brand) || 0) + 1);
       });
-      const brands = Array.from(brandCounts, ([label, count]) => ({label, query:label, count}))
+      const brandVariants = Array.from(brandCounts, ([label, count]) => ({label, query:label, count}))
         .filter(item => POPULAR_BRANDS.has(normalizeText(item.label)))
         .sort((a,b) => b.count - a.count || a.label.localeCompare(b.label));
-      const used = new Set(brands.map(item => normalizeText(item.label)));
+      const uniqueBrands = new Map();
+      brandVariants.forEach(item => {
+        const key = normalizeText(item.label);
+        const existing = uniqueBrands.get(key);
+        if(existing) existing.count += item.count;
+        else uniqueBrands.set(key, item);
+      });
+      const brands = Array.from(uniqueBrands.values())
+        .sort((a,b) => b.count - a.count || a.label.localeCompare(b.label));
+      const used = new Set(uniqueBrands.keys());
       const keywords = SUGGESTION_KEYWORDS
         .filter(item => !used.has(normalizeText(item.label)))
         .filter(item => source.some(w => matchesCatalogSearch(w._search, item.query)));
