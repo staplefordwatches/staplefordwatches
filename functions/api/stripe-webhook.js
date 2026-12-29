@@ -102,9 +102,9 @@ function airtableRecordIdFromSession(session) {
   );
 }
 
-async function syncCachedStatus(env, requestUrl, recordId, status) {
+async function syncCachedStatus(env, requestUrl, recordId, status, dateSold) {
   try {
-    await updateCachedWatchStatus(env, recordId, status);
+    await updateCachedWatchStatus(env, recordId, status, dateSold);
     await purgeEdgeDataCache(requestUrl, "watches");
   } catch (error) {
     // Airtable remains the source of truth. A cache refresh will repair this automatically.
@@ -122,8 +122,8 @@ async function handleStripeEvent(event, env, requestUrl) {
 
   if (event.type === "checkout.session.completed") {
     if (session.payment_status === "paid") {
-      await airtableRequest(env, recordId, { fields: { Status: "Sold" } });
-      await syncCachedStatus(env, requestUrl, recordId, "Sold");
+      const record = await airtableRequest(env, recordId, { fields: { Status: "Sold" } });
+      await syncCachedStatus(env, requestUrl, recordId, "Sold", record.fields?.["Date Sold"]);
       return { updated: true, status: "Sold" };
     }
 
@@ -131,8 +131,8 @@ async function handleStripeEvent(event, env, requestUrl) {
   }
 
   if (event.type === "checkout.session.async_payment_succeeded") {
-    await airtableRequest(env, recordId, { fields: { Status: "Sold" } });
-    await syncCachedStatus(env, requestUrl, recordId, "Sold");
+    const record = await airtableRequest(env, recordId, { fields: { Status: "Sold" } });
+    await syncCachedStatus(env, requestUrl, recordId, "Sold", record.fields?.["Date Sold"]);
     return { updated: true, status: "Sold" };
   }
 

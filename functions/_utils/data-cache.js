@@ -264,7 +264,7 @@ export async function refreshDataCache(context, {
   }
 }
 
-export async function updateCachedWatchStatus(env, recordId, status) {
+export async function updateCachedWatchStatus(env, recordId, status, dateSold = "") {
   const binding = sharedBinding(env);
   if (!binding || !recordId) return false;
   const key = "watches";
@@ -277,6 +277,9 @@ export async function updateCachedWatchStatus(env, recordId, status) {
   for (const watches of collections) {
     for (const watch of watches) {
       if (watch?.airtableId === recordId || watch?.id === recordId) {
+        watch.dateSold = status === "Sold"
+          ? dateSold || (watch.sold && watch.dateSold) || new Date().toISOString()
+          : "";
         watch.status = status;
         watch.sold = String(status).toLowerCase().includes("sold");
         watch.reserved = String(status).toLowerCase().includes("reserved");

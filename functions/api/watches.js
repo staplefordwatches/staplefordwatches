@@ -271,6 +271,7 @@ export async function loadWatches(context) {
           price,
           status,
           dateAdded,
+          dateSold: clean(fields["Date Sold"]),
           description,
           gtin,
           mpn,
