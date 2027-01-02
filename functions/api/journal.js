@@ -348,7 +348,7 @@ export async function loadJournal(context) {
 export async function onRequest(context) {
   const response = await withDataCache(context, {
     key: "journal-v2",
-    freshSeconds: 60 * 5,
+    freshSeconds: 60 * 60 * 6,
     browserSeconds: 60,
     blockingRefreshWhenStale: false,
     producer: () => loadJournal(context),

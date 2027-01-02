@@ -94,7 +94,7 @@ test("Airtable Body and attachment fields become a complete published article", 
 
 test("Journal data is served stale-while-revalidate instead of blocking readers", () => {
   assert.match(source, /key: "journal-v2",/);
-  assert.match(source, /freshSeconds: 60 \* 5,/);
+  assert.match(source, /freshSeconds: 60 \* 60 \* 6,/);
   assert.match(source, /browserSeconds: 60,/);
   assert.match(source, /blockingRefreshWhenStale: false,/);
 });
